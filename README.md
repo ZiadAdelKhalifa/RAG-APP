@@ -1,23 +1,25 @@
-Requirements
-Python 3.10
-Install Dependencies
-sudo apt update
-sudo apt install libpq-dev gcc python3-dev
-Install Python using MiniConda
-Download and install MiniConda from here
-Create a new environment using the following command:
+# mini-rag
+
+This is a minimal implementation of the RAG model for question answering.
+
+## Requirements
+
+- Python 3.10
+
+#### Install Python using MiniConda
+
+1) Download and install MiniConda from [here](https://docs.anaconda.com/free/miniconda/#quick-command-line-install)
+2) Create a new environment using the following command:
+```bash
 $ conda create -n mini-rag python=3.10
-Activate the environment:
+```
+3) Activate the environment:
+```bash
 $ conda activate mini-rag
-(Optional) Setup you command line interface for better readability
+```
+
+### (Optional) Setup you command line interface for better readability
+
+```bash
 export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
-(Optional) Run Ollama Local LLM Server using Colab + Ngrok
-Check the notebook + Video
-Installation
-Install the required packages
-$ pip install -r requirements.txt
-Setup the environment variables
-$ cp .env.example .env
-Run Alembic Migration
-$ alembic upgrade head
-Set your environment variables in the .env file. Like OPENAI_API_KEY value.
+```
