@@ -1,0 +1,109 @@
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Conda
+conda-meta/
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Logs & runtime files
+# =========================
+*.log
+*.out
+*.err
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# PyCharm / IntelliJ
+# =========================
+.idea/
+
+# =========================
+# Build / distribution
+# =========================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# =========================
+# Cache
+# =========================
+.cache/
+*.cache
+
+# =========================
+# Data files (important for AI projects)
+# =========================
+data/
+datasets/
+*.csv
+*.tsv
+*.json
+*.jsonl
+
+# =========================
+# Model files (VERY IMPORTANT)
+# =========================
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.bin
+*.onnx
+*.model
+
+# =========================
+# FAISS / vector DB
+# =========================
+*.faiss
+*.index
+
+# =========================
+# Temporary files
+# =========================
+tmp/
+temp/
+
+# =========================
+# Docker
+# =========================
+*.pid
+*.seed
+
+# =========================
+# Mac/Linux hidden
+# =========================
+.*.swp
