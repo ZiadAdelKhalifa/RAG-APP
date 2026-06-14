@@ -1,0 +1,24 @@
+services:
+  mongodb:
+    image: mongo:7-jammy
+    container_name: mongodb
+
+    ports:
+      - "27007:27017"
+
+    volumes:
+      # Change this line to use a named volume
+      - mongo_data:/data/db
+
+    networks:
+      - backend
+
+    restart: always
+
+networks:
+  backend:
+    driver: bridge
+
+# Add this section at the very bottom of your file
+volumes:
+  mongo_data:
