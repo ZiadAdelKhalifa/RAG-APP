@@ -8,6 +8,7 @@ class ResponseSignal(Enum):
     FILE_UPLOADE_SUCESS="file uploaded success"
     FILE_UPLOADE_FAILED="file uploaded failed"
     FILE_SAVED_DONE="saved file in wanted path"
+    FILE_UPLOAD_SUCCESS="FILE_UPLOAD_SUCCESS"
     PROCESSING_SUCCESS = "processing_success"
     PROCESSING_FAILED = "processing_failed"
     NO_FILES_ERROR = "not_found_files"
