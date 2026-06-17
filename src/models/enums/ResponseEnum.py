@@ -2,13 +2,11 @@ from enum import Enum
 
 class ResponseSignal(Enum):
 
-    FILE_VALIDATED_SUCCESS="file validate sucess"
-    FILE_TYPE_NOT_SUPPORTED="file type not supported"
-    FILE_SIZE_EXCEEDED="file size exceeded"
-    FILE_UPLOADE_SUCESS="file uploaded success"
-    FILE_UPLOADE_FAILED="file uploaded failed"
-    FILE_SAVED_DONE="saved file in wanted path"
-    FILE_UPLOAD_SUCCESS="FILE_UPLOAD_SUCCESS"
+    FILE_VALIDATED_SUCCESS = "file_validate_successfully"
+    FILE_TYPE_NOT_SUPPORTED = "file_type_not_supported"
+    FILE_SIZE_EXCEEDED = "file_size_exceeded"
+    FILE_UPLOAD_SUCCESS = "file_upload_success"
+    FILE_UPLOAD_FAILED = "file_upload_failed"
     PROCESSING_SUCCESS = "processing_success"
     PROCESSING_FAILED = "processing_failed"
     NO_FILES_ERROR = "not_found_files"
@@ -21,5 +19,4 @@ class ResponseSignal(Enum):
     VECTORDB_SEARCH_SUCCESS = "vectordb_search_success"
     RAG_ANSWER_ERROR = "rag_answer_error"
     RAG_ANSWER_SUCCESS = "rag_answer_success"
-    DATA_PUSH_TASK_READY="data_push_task_ready"
-    PROCESS_AND_PUSH_WORKFLOW_READY="process_and_push_workflow_ready"
+    
