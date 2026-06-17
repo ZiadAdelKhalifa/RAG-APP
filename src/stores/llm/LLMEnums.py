@@ -3,6 +3,12 @@ from enum import Enum
 class LLMEnums(Enum):
     OPENAI = "OPENAI"
     COHERE = "COHERE"
+    OPENROUTER = "OPENROUTER"
+    
+class OpenRouterEnums(Enum):
+    SYSTEM = "system"
+    USER = "user"
+    ASSISTANT = "assistant"
 
 class OpenAIEnums(Enum):
     SYSTEM = "system"
