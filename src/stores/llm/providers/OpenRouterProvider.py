@@ -1,4 +1,5 @@
 from ..LLMInterface import LLMInterface
+from ..LLMEnums import OpenRouterEnums
 from openai import OpenAI
 import logging
 from typing import List, Union
@@ -34,6 +35,8 @@ class OpenRouterProvider(LLMInterface):
             api_key=self.api_key,
             base_url=self.api_url,
         )
+
+        self.enums = OpenRouterEnums
 
         self.logger = logging.getLogger(__name__)
 
@@ -89,10 +92,10 @@ class OpenRouterProvider(LLMInterface):
         return response.choices[0].message.content
 
     def embed_text(
-    self,
-    text: Union[str, List[str]],
-    document_type: str = None,
-                ):
+        self,
+        text: Union[str, List[str]],
+        document_type: str = None,
+    ):
 
         if not self.embedding_model_id:
             self.logger.error("Embedding model not set")
