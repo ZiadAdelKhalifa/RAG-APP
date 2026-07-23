@@ -175,10 +175,17 @@ async def answer_rag(request: Request, project_id: str, search_request: SearchRe
     )
 
     if not answer:
+        detail = (
+            "No relevant indexed documents were found for this question."
+            if full_prompt is None
+            else "The generation provider returned an empty response."
+        )
+        logger.warning("RAG answer failed for project %s: %s", project_id, detail)
         return JSONResponse(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 content={
-                    "signal": ResponseSignal.RAG_ANSWER_ERROR.value
+                    "signal": ResponseSignal.RAG_ANSWER_ERROR.value,
+                    "detail": detail,
                 }
         )
     
