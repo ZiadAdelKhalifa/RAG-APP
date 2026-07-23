@@ -1,6 +1,6 @@
 from ..LLMInterface import LLMInterface
 from ..LLMEnums import OpenAIEnums
-from openai import OpenAI
+from openai import APIError, OpenAI
 import logging
 from typing import List, Union
 
@@ -9,7 +9,8 @@ class OpenAIProvider(LLMInterface):
     def __init__(self, api_key: str, api_url: str=None,
                        default_input_max_characters: int=1000,
                        default_generation_max_output_tokens: int=1000,
-                       default_generation_temperature: float=0.1):
+                       default_generation_temperature: float=0.1,
+                       disable_thinking: bool=False):
         
         self.api_key = api_key
         self.api_url = api_url
@@ -17,6 +18,7 @@ class OpenAIProvider(LLMInterface):
         self.default_input_max_characters = default_input_max_characters
         self.default_generation_max_output_tokens = default_generation_max_output_tokens
         self.default_generation_temperature = default_generation_temperature
+        self.disable_thinking = disable_thinking
 
         self.generation_model_id = None
 
@@ -55,16 +57,28 @@ class OpenAIProvider(LLMInterface):
         max_output_tokens = max_output_tokens if max_output_tokens else self.default_generation_max_output_tokens
         temperature = temperature if temperature else self.default_generation_temperature
 
-        chat_history.append(
-            self.construct_prompt(prompt=prompt, role=OpenAIEnums.USER.value)
+        messages = list(chat_history)
+        messages.append(
+            self.construct_prompt(
+                prompt=self.process_text(prompt),
+                role=OpenAIEnums.USER.value,
+            )
         )
 
-        response = self.client.chat.completions.create(
-            model = self.generation_model_id,
-            messages = chat_history,
-            max_tokens = max_output_tokens,
-            temperature = temperature
-        )
+        try:
+            request_options = {
+                "model": self.generation_model_id,
+                "messages": messages,
+                "max_tokens": max_output_tokens,
+                "temperature": temperature,
+            }
+            if self.disable_thinking:
+                request_options["extra_body"] = {"reasoning_effort": "none"}
+
+            response = self.client.chat.completions.create(**request_options)
+        except APIError as error:
+            self.logger.error("Generation request failed: %s", error)
+            return None
 
         if not response or not response.choices or len(response.choices) == 0 or not response.choices[0].message:
             self.logger.error("Error while generating text with OpenAI")
