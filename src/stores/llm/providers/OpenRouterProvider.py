@@ -92,17 +92,16 @@ class OpenRouterProvider(LLMInterface):
         return response.choices[0].message.content
 
     def embed_text(
-        self,
-        text: Union[str, List[str]],
-        document_type: str = None,
+    self,
+    text: Union[str, List[str]],
+    document_type: str = None,
     ):
 
         if not self.embedding_model_id:
             self.logger.error("Embedding model not set")
             return None
 
-        is_single = isinstance(text, str)
-        if is_single:
+        if isinstance(text, str):
             text = [text]
 
         response = self.client.embeddings.create(
@@ -112,7 +111,7 @@ class OpenRouterProvider(LLMInterface):
 
         embeddings = [item.embedding for item in response.data]
 
-        return embeddings[0] if is_single else embeddings
+        return embeddings
 
     def construct_prompt(self, prompt: str, role: str):
         return {
