@@ -1,4 +1,5 @@
 from logging.config import fileConfig
+import os
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
@@ -8,6 +9,18 @@ from alembic import context
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+postgres_username = os.getenv("POSTGRES_USERNAME")
+postgres_password = os.getenv("POSTGRES_PASSWORD")
+postgres_host = os.getenv("POSTGRES_HOST")
+postgres_port = os.getenv("POSTGRES_PORT")
+postgres_database = os.getenv("POSTGRES_MAIN_DATABASE")
+
+if all((postgres_username, postgres_password, postgres_host, postgres_port, postgres_database)):
+    config.set_main_option(
+        "sqlalchemy.url",
+        f"postgresql://{postgres_username}:{postgres_password}@{postgres_host}:{postgres_port}/{postgres_database}",
+    )
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

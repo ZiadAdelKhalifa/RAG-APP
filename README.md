@@ -31,7 +31,7 @@ export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ### Install the required packages
 
 ```bash
-$ pip install -r requirements.txt
+$ pip install -r src/requirements.txt
 ```
 
 ### Setup the environment variables
@@ -52,5 +52,13 @@ Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
 ## Run the FastAPI server (Development Mode)
 
 ```bash
+$ cd src
 $ uvicorn main:app --reload --host 0.0.0.0 --port 5000
 ```
+
+## Qdrant with Celery
+
+When FastAPI and Celery both use Qdrant, configure `QDRANT_URL` to point to a
+Qdrant server rather than using the local `VECTOR_DB_PATH`. Use
+`http://localhost:6333` when running services from your host, or
+`http://qdrant:6333` from Docker Compose.
