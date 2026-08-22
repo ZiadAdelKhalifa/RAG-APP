@@ -21,7 +21,7 @@ async def index_project(request: Request, project_id: int, push_request: PushReq
 
     task=index_data_content.delay(
         project_id=project_id,
-        do_rest=push_request.do_reset
+        do_reset=push_request.do_reset
     )
     return JSONResponse(
         content={

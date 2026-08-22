@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
                  retry_kwargs={'max_retries': 3, 'countdown': 60}
                 )
 def process_project_files(self, project_id: int, 
-                          file_id: int, chunk_size: int,
+                          file_id: int | None, chunk_size: int,
                           overlap_size: int, do_reset: int):
 
     return asyncio.run(
@@ -30,7 +30,7 @@ def process_project_files(self, project_id: int,
 
 
 async def _process_project_files(task_instance, project_id: int, 
-                                 file_id: int, chunk_size: int,
+                                 file_id: int | None, chunk_size: int,
                                  overlap_size: int, do_reset: int):
 
     
@@ -117,7 +117,7 @@ async def _process_project_files(task_instance, project_id: int,
         if file_id:
             asset_record = await asset_model.get_asset_record(
                 asset_project_id=project.project_id,
-                asset_name=file_id
+                asset_id=file_id
             )
 
             if asset_record is None:

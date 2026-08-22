@@ -12,6 +12,7 @@ class QdrantDBProvider(VectorDBInterface):
 
         self.client = None
         self.db_client = db_client
+        self.uses_remote_server = db_client.startswith(("http://", "https://"))
         self.distance_method = None
         self.default_vector_size = default_vector_size
 
@@ -23,9 +24,14 @@ class QdrantDBProvider(VectorDBInterface):
         self.logger = logging.getLogger('uvicorn')
 
     async def connect(self):
-        self.client = QdrantClient(path=self.db_client)
+        if self.uses_remote_server:
+            self.client = QdrantClient(url=self.db_client)
+        else:
+            self.client = QdrantClient(path=self.db_client)
 
     async def disconnect(self):
+        if self.client:
+            self.client.close()
         self.client = None
 
     async def is_collection_existed(self, collection_name: str) -> bool:
@@ -38,7 +44,7 @@ class QdrantDBProvider(VectorDBInterface):
         return self.client.get_collection(collection_name=collection_name)
     
     async def delete_collection(self, collection_name: str):
-        if self.is_collection_existed(collection_name):
+        if await self.is_collection_existed(collection_name):
             self.logger.info(f"Deleting collection: {collection_name}")
             return self.client.delete_collection(collection_name=collection_name)
         
@@ -46,9 +52,9 @@ class QdrantDBProvider(VectorDBInterface):
                                 embedding_size: int,
                                 do_reset: bool = False):
         if do_reset:
-            _ = self.delete_collection(collection_name=collection_name)
+            await self.delete_collection(collection_name=collection_name)
         
-        if not self.is_collection_existed(collection_name):
+        if not await self.is_collection_existed(collection_name):
             self.logger.info(f"Creating new Qdrant collection: {collection_name}")
             
             _ = self.client.create_collection(
