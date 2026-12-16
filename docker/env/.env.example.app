@@ -36,7 +36,7 @@ OPENAI_API_URL=https://api.openai.com/v1
 
 COHERE_API_KEY=
 
-OPENROUTER_API_KEY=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
+OPENROUTER_API_KEY=sk-or-
 OPENROUTER_API_URL=https://openrouter.ai/api/v1
 
 #############################
