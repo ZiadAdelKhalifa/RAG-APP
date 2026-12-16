@@ -65,10 +65,12 @@ flowchart TD
 ```text
 RAG-APP/
 ├── docker/
-│   └── docker-compose.yml              # MongoDB 7 container, named volume & network
+│   ├── docker-compose.yml              # MongoDB 7 container, named volume & network
+│   └── .env.example                    # MongoDB container credentials template
 ├── src/
 │   ├── main.py                         # FastAPI app, startup/shutdown lifecycle & routers
-│   ├── requirments.txt                 # Pinned Python dependencies
+│   ├── requirements.txt                # Pinned Python dependencies
+│   ├── .env.example                    # Safe environment configuration template
 │   ├── helpers/
 │   │   └── config.py                   # Pydantic BaseSettings environment configuration
 │   ├── routes/
@@ -159,7 +161,7 @@ cd RAG-APP
 
 ### 2. Start MongoDB with Docker Compose
 
-Create `docker/.env` with your MongoDB root credentials:
+Copy `docker/.env.example` to `docker/.env` and set your MongoDB root credentials:
 
 ```dotenv
 MONGO_INITDB_ROOT_USERNAME=admin
@@ -183,12 +185,12 @@ python -m venv .venv
 # macOS / Linux
 # source .venv/bin/activate
 
-pip install -r src/requirments.txt
+pip install -r src/requirements.txt
 ```
 
 ### 4. Configure Application Environment (`src/.env`)
 
-Create `src/.env` matching `src/helpers/config.py`:
+Copy `src/.env.example` to `src/.env` and fill in your API keys (matching `src/helpers/config.py`):
 
 ```dotenv
 APP_NAME="RAG-APP"

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+src/.env
+docker/.env
+.pytest_cache/
+qdrant_db/
