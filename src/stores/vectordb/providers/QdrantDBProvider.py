@@ -24,7 +24,9 @@ class QdrantDBProvider(VectorDBInterface):
         self.client = QdrantClient(path=self.db_path)
 
     def disconnect(self):
-        self.client = None
+        if self.client is not None:
+            self.client.close()
+            self.client = None
 
     def is_collection_existed(self, collection_name: str) -> bool:
         return self.client.collection_exists(collection_name=collection_name)

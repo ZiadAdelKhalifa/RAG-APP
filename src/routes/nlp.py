@@ -49,6 +49,7 @@ async def index_project(request: Request, project_id: int, push_request: PushReq
     page_no = 1
     inserted_items_count = 0
     idx = 0
+    do_reset = bool(push_request.do_reset)
 
     while has_records:
         page_chunks = await chunk_model.get_poject_chunks(project_id=project.project_id, page_no=page_no)
@@ -65,9 +66,10 @@ async def index_project(request: Request, project_id: int, push_request: PushReq
         is_inserted = nlp_controller.index_into_vector_db(
             project=project,
             chunks=page_chunks,
-            do_reset=push_request.do_reset,
+            do_reset=do_reset,
             chunks_ids=chunks_ids
         )
+        do_reset = False
 
         if not is_inserted:
             return JSONResponse(
