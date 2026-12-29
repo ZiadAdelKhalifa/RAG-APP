@@ -42,6 +42,8 @@ class NLPController(BaseController):
         metadata = [ c.chunk_metadata for c in  chunks]
         vectors = self.embedding_client.embed_text(text=texts, 
                                                   document_type=DocumentTypeEnum.DOCUMENT.value)
+        if not vectors or len(vectors) != len(texts):
+            return False
 
         # step3: create collection if not exists
         _ = await self.vectordb_client.create_collection(
@@ -51,7 +53,7 @@ class NLPController(BaseController):
         )
 
         # step4: insert into vector db
-        _ = await self.vectordb_client.insert_many(
+        is_inserted = await self.vectordb_client.insert_many(
             collection_name=collection_name,
             texts=texts,
             metadata=metadata,
@@ -59,7 +61,7 @@ class NLPController(BaseController):
             record_ids=chunks_ids,
         )
 
-        return True
+        return bool(is_inserted)
 
     async def search_vector_db_collection(self, project: Project, text: str, limit: int = 10):
 

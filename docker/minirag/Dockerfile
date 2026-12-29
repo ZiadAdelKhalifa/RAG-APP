@@ -24,12 +24,12 @@ COPY src/ .
 # Create directory structure for Alembic
 RUN mkdir -p /app/models/db_schemes/minirag/
 
-COPY docker/minirag/alembic.ini /app/models/db_schemes/minirag/alembic.ini
+COPY docker/minirag/alembic.example.ini /app/models/db_schemes/minirag/alembic.ini
 
 COPY docker/minirag/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
 
-# Command to run the application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+# Single worker avoids file-lock conflicts when using embedded local Qdrant
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

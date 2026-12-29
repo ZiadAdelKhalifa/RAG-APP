@@ -36,7 +36,7 @@ OPENAI_API_URL=https://api.openai.com/v1
 
 COHERE_API_KEY=
 
-OPENROUTER_API_KEY=sk-or-
+OPENROUTER_API_KEY=
 OPENROUTER_API_URL=https://openrouter.ai/api/v1
 
 #############################
@@ -58,8 +58,9 @@ GENERATION_DAFAULT_TEMPERATURE=0.1
 
 VECTOR_DB_BACKEND=QDRANT
 VECTOR_DB_PATH=qdrant_db
-QDRANT_URL=http://localhost:6333
+QDRANT_URL=http://qdrant:6333
 VECTOR_DB_DISTANCE_METHOD=cosine
+VECTOR_DB_PGVEC_INDEX_THRESHOLD=100
 
 #############################
 # Language
@@ -67,11 +68,3 @@ VECTOR_DB_DISTANCE_METHOD=cosine
 
 PRIMARY_LANG=ar
 DEFAULT_LANG=en
-
-#############################
-# Celery (Optional)
-#############################
-
-CELERY_BROKER_URL=amqp://minirag_user:minirag_rabbitmq_2222@localhost:5672/minirag_vhost
-CELERY_RESULT_BACKEND=redis://:minirag_redis_2222@localhost:6379/0
-CELERY_FLOWER_PASSWORD=minirag_flower_2222

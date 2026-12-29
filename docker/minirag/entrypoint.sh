@@ -1,14 +1,12 @@
 #!/bin/bash
-
 set -e
 
-echo "Running database migrations..."
+if [ "$1" = "uvicorn" ]; then
+    echo "Running database migrations..."
+    cd /app/models/db_schemes/minirag/
+    python -m alembic upgrade head
+    cd /app
+fi
 
-cd /app/models/db_schemes/minirag/
-python -m alembic upgrade head
-
-cd /app
-
-echo "Starting FastAPI..."
-
-exec uvicorn main:app --host 0.0.0.0 --port 8000
+echo "Starting application..."
+exec "$@"

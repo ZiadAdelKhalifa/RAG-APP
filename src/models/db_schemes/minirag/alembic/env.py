@@ -1,7 +1,9 @@
+import os
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
+from sqlalchemy import create_engine, engine_from_config
 from sqlalchemy import pool
+from sqlalchemy.engine import URL
 from schemes import SQLAlchemyBase
 from alembic import context
 
@@ -26,6 +28,20 @@ target_metadata = SQLAlchemyBase.metadata
 # ... etc.
 
 
+def _get_env_db_url():
+    host = os.getenv("POSTGRES_HOST")
+    if not host:
+        return None
+    return URL.create(
+        "postgresql",
+        username=os.getenv("POSTGRES_USERNAME", "postgres"),
+        password=os.getenv("POSTGRES_PASSWORD", ""),
+        host=host,
+        port=int(os.getenv("POSTGRES_PORT", "5432")),
+        database=os.getenv("POSTGRES_MAIN_DATABASE", "minirag"),
+    )
+
+
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
 
@@ -38,7 +54,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = _get_env_db_url() or config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -57,11 +73,15 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    connectable = engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    env_url = _get_env_db_url()
+    if env_url is not None:
+        connectable = create_engine(env_url, poolclass=pool.NullPool)
+    else:
+        connectable = engine_from_config(
+            config.get_section(config.config_ini_section, {}),
+            prefix="sqlalchemy.",
+            poolclass=pool.NullPool,
+        )
 
     with connectable.connect() as connection:
         context.configure(

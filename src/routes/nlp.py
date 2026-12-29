@@ -62,37 +62,34 @@ async def index_project(request: Request, project_id: int, push_request: PushReq
 
     # setup batching
     total_chunks_count=await chunk_model.get_total_chunks_count(project_id=project.project_id)
-    pbar=tqdm(total=total_chunks_count,desc="Vector Indexing",position=0)
+    with tqdm(total=total_chunks_count,desc="Vector Indexing",position=0) as pbar:
+        while has_records:
+            page_chunks = await chunk_model.get_poject_chunks(project_id=project.project_id, page_no=page_no)
+            if len(page_chunks):
+                page_no += 1
+            
+            if not page_chunks or len(page_chunks) == 0:
+                has_records = False
+                break
 
-
-
-    while has_records:
-        page_chunks = await chunk_model.get_poject_chunks(project_id=project.project_id, page_no=page_no)
-        if len(page_chunks):
-            page_no += 1
-        
-        if not page_chunks or len(page_chunks) == 0:
-            has_records = False
-            break
-
-        chunks_ids = [ c.chunk_id for c in page_chunks ]
-        
-        is_inserted = await nlp_controller.index_into_vector_db(
-            project=project,
-            chunks=page_chunks,
-            chunks_ids=chunks_ids
-        )
-
-        if not is_inserted:
-            return JSONResponse(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                content={
-                    "signal": ResponseSignal.INSERT_INTO_VECTORDB_ERROR.value
-                }
+            chunks_ids = [ c.chunk_id for c in page_chunks ]
+            
+            is_inserted = await nlp_controller.index_into_vector_db(
+                project=project,
+                chunks=page_chunks,
+                chunks_ids=chunks_ids
             )
 
-        pbar.update(len(page_chunks))
-        inserted_items_count += len(page_chunks)
+            if not is_inserted:
+                return JSONResponse(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    content={
+                        "signal": ResponseSignal.INSERT_INTO_VECTORDB_ERROR.value
+                    }
+                )
+
+            pbar.update(len(page_chunks))
+            inserted_items_count += len(page_chunks)
         
     return JSONResponse(
         content={
