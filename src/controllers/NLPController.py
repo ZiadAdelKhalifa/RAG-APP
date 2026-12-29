@@ -1,8 +1,12 @@
 from .BaseController import BaseController
-from models.db_schemes import Project, DataChunk
+from models.db_schemes import Project, DataChunk, RetrievedDocument
 from stores.llm.LLMEnums import DocumentTypeEnum
 from typing import List
 import json
+import logging
+import urllib.request
+
+logger = logging.getLogger("uvicorn.error")
 
 class NLPController(BaseController):
 
@@ -63,11 +67,79 @@ class NLPController(BaseController):
 
         return bool(is_inserted)
 
-    async def search_vector_db_collection(self, project: Project, text: str, limit: int = 10):
+    def resolve_search_mode(self, mode: str = "hybrid") -> str:
+        if mode == "keyword" and hasattr(self.vectordb_client, "search_by_keyword"):
+            return "keyword"
+        if mode == "hybrid" and hasattr(self.vectordb_client, "hybrid_search"):
+            return "hybrid"
+        return "vector"
 
-        # step1: get collection name
+    def should_rerank(self, rerank: bool | None = None) -> bool:
+        use_rerank = self.app_settings.RERANK_ENABLED if rerank is None else rerank
+        return bool(use_rerank and self.app_settings.OPENROUTER_API_KEY and self.app_settings.RERANK_MODEL_ID)
+
+    def _rerank_documents(self, query: str, docs: list, top_n: int) -> tuple[list, bool]:
+        if not docs or len(docs) <= 1:
+            return docs[:top_n], False
+        api_key = self.app_settings.OPENROUTER_API_KEY
+        base_url = (self.app_settings.OPENROUTER_API_URL or "https://openrouter.ai/api/v1").rstrip("/")
+        model_id = self.app_settings.RERANK_MODEL_ID
+        if not api_key or not model_id:
+            return docs[:top_n], False
+
+        payload = {
+            "model": model_id,
+            "query": query,
+            "documents": [d.text for d in docs],
+            "top_n": min(top_n, len(docs)),
+        }
+        req = urllib.request.Request(
+            f"{base_url}/rerank",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8", "replace"))
+            ranked = []
+            for item in data.get("results", []):
+                idx = item.get("index")
+                if isinstance(idx, int) and 0 <= idx < len(docs):
+                    ranked.append(RetrievedDocument(
+                        text=docs[idx].text,
+                        score=float(item.get("relevance_score", 0.0)),
+                    ))
+            if ranked:
+                return ranked[:top_n], True
+        except Exception as e:
+            logger.warning(f"Rerank failed, falling back to retrieval order: {e}")
+        return docs[:top_n], False
+
+    async def search_vector_db_collection(self, project: Project, text: str, limit: int = 10,
+                                          mode: str = "hybrid", rerank: bool | None = None):
+
+        # step1: get collection name & effective retrieval mode
         query_vector = None
         collection_name = self.create_collection_name(project_id=project.project_id)
+        effective_mode = self.resolve_search_mode(mode)
+        use_rerank = self.should_rerank(rerank)
+        fetch_limit = max(limit, self.app_settings.RERANK_TOP_K_CANDIDATES) if use_rerank else limit
+
+        if effective_mode == "keyword":
+            results = await self.vectordb_client.search_by_keyword(
+                collection_name=collection_name,
+                query_text=text,
+                limit=fetch_limit,
+            )
+            if not results:
+                return False
+            if use_rerank:
+                results, _ = self._rerank_documents(text, results, limit)
+            return results
 
         # step2: get text embedding vector
         vectors = self.embedding_client.embed_text(text=text, 
@@ -82,19 +154,31 @@ class NLPController(BaseController):
         if not query_vector:
             return False    
 
-        # step3: do semantic search
-        results = await self.vectordb_client.search_by_vector(
-            collection_name=collection_name,
-            vector=query_vector,
-            limit=limit
-        )
+        # step3: do semantic or hybrid (RRF) search
+        if effective_mode == "hybrid":
+            results = await self.vectordb_client.hybrid_search(
+                collection_name=collection_name,
+                query_text=text,
+                vector=query_vector,
+                limit=fetch_limit,
+            )
+        else:
+            results = await self.vectordb_client.search_by_vector(
+                collection_name=collection_name,
+                vector=query_vector,
+                limit=fetch_limit
+            )
 
         if not results:
             return False
 
+        if use_rerank:
+            results, _ = self._rerank_documents(text, results, limit)
+
         return results
     
-    async def answer_rag_question(self, project: Project, query: str, limit: int = 10):
+    async def answer_rag_question(self, project: Project, query: str, limit: int = 10,
+                                  mode: str = "hybrid", rerank: bool | None = None):
         
         answer, full_prompt, chat_history = None, None, None
 
@@ -103,6 +187,8 @@ class NLPController(BaseController):
             project=project,
             text=query,
             limit=limit,
+            mode=mode,
+            rerank=rerank,
         )
 
         if not retrieved_documents or len(retrieved_documents) == 0:

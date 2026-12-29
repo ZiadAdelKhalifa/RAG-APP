@@ -1,0 +1,15 @@
+{
+  "dataset": "tydiqa_arabic_validation",
+  "project_id": 777,
+  "chunks": 1175,
+  "k": 5,
+  "tuned_hybrid": {
+    "w_vec": 0.8,
+    "w_kw": 0.2,
+    "rrf_k": 10,
+    "hit_at_1": 0.8067,
+    "hit_at_5": 0.9262,
+    "mrr_at_5": 0.8584,
+    "avg_db_latency_ms": 29.54
+  }
+}

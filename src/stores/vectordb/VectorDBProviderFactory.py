@@ -26,6 +26,9 @@ class VectorDBProviderFactory:
                 distance_method=self.config.VECTOR_DB_DISTANCE_METHOD,
                 default_vector_size=self.config.EMBEDDING_MODEL_SIZE,
                 index_threshold=self.config.VECTOR_DB_PGVEC_INDEX_THRESHOLD,
+                hybrid_rrf_k=self.config.HYBRID_RRF_K,
+                hybrid_vec_weight=self.config.HYBRID_VEC_WEIGHT,
+                hybrid_kw_weight=self.config.HYBRID_KW_WEIGHT,
             )
         
         return None

@@ -39,6 +39,12 @@ class Settings(BaseSettings):
     VECTOR_DB_PATH : str
     VECTOR_DB_DISTANCE_METHOD: str | None = None
     VECTOR_DB_PGVEC_INDEX_THRESHOLD: int = 100
+    HYBRID_RRF_K: int = 10
+    HYBRID_VEC_WEIGHT: float = 0.8
+    HYBRID_KW_WEIGHT: float = 0.2
+    RERANK_ENABLED: bool = False
+    RERANK_MODEL_ID: str | None = "cohere/rerank-5-fast"
+    RERANK_TOP_K_CANDIDATES: int = 20
 
     PRIMARY_LANG: str = "en"
     DEFAULT_LANG: str = "en"

@@ -1,0 +1,371 @@
+{
+  "k": 5,
+  "project_id": 777,
+  "retrieval": {
+    "hybrid": {
+      "n": 50,
+      "hit_rate_at_1": 0.82,
+      "hit_rate_at_k": 0.96,
+      "mrr_at_k": 0.8833,
+      "avg_latency_ms": 741.0,
+      "items": [
+        {
+          "question": "كم عدد مرات فوز الأوروغواي ببطولة كاس العالم لكرو القدم؟",
+          "hit": true,
+          "rr": 0.5,
+          "latency_ms": 1431.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هي أول امرأة تتقلد منصب رئيسة تحرير صحيفة الغارديان خلفًا لآلان روسبيرجير؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 722.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هو نقفور الثاني فوكاس؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 617.4,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هو العثث؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 754.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي عاصمة جورجيا؟",
+          "hit": false,
+          "rr": 0.0,
+          "latency_ms": 2235.4,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ماهو الجرافيك ديزاين ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 627.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هو مخترع العجلات المطاطية التي تسير عليها السيارات؟",
+          "hit": true,
+          "rr": 0.5,
+          "latency_ms": 705.8,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي نسبة ملوحة البحر الميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 739.4,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي اكبر جائزة في مسابقة الخيول؟",
+          "hit": false,
+          "rr": 0.0,
+          "latency_ms": 757.5,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "أين تقع مدينة مروي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 838.0,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هو العمرالوسطي للإصابة بمرض سرطان عنق الرحم؟",
+          "hit": true,
+          "rr": 0.5,
+          "latency_ms": 687.9,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "في اي محافظة عراقية توجد مدينة الرمادي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 670.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تأسست جامعة ستانفورد في الولايات المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 721.5,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هو كاتب قصة (بائعة الكبريت)؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 741.7,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هو قبريانوس القرطاجي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 691.4,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تاسس نادي ليون الفرنسي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 670.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى اكتشف الإنسان الزراعة؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 716.5,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى ولد شهاب الدين العزازي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 722.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تم افتتاح الجامعة الأردنية في عمّان ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 629.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هو الصداع الأنتصابي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 756.2,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي لوحة مرنبتاح؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 676.3,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تم إكتشاف قارة  أنتاركتيكا؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 684.3,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ماذا يتم في عملية التركيب الضوئي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 780.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هو مؤسس شركة امازون؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 834.2,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تم إفتتاح مصنع الحديد والصلب في مصراته الليبية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 656.7,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هما أول ابنين للنبي آدم وزوجته حواء؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 674.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من بنى قرطاج؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 576.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تولى البشير رئاسة السودان؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 625.3,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي حقوق الإنسان؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 730.3,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "أين تقع مساكن  قبيلة شـمّـرالعربية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 696.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "من هم القحطانيون؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 668.9,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هو لوكيوس أبوليوس ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 739.9,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي الهندسة التحليلية؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 648.0,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "اين يوجد الخليج الفارسي؟",
+          "hit": true,
+          "rr": 0.5,
+          "latency_ms": 637.8,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هو التجويد؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 724.7,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "اين تقع مدينة تدمر ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 651.2,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هو العمى العقلي؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 721.7,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "اين تهاجر طيور اللقلق شتاءً؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 634.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تاسست منظمة الصحة العالمية؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 637.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما دور المضادات الحيوية؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 634.8,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ماهى الخلايا غير حقيقية النواة ؟",
+          "hit": true,
+          "rr": 0.3333,
+          "latency_ms": 692.1,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "أين كانت تقع مدينة إيبلا؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 788.9,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تأسست جامعة فرايبورغ؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 646.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "أين تقع جزيرة إسكيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 699.6,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما هي معاهدة الحظر الشامل للتجارب النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 710.7,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى ظهرت أول أشكال الأبجدية السريلية؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 667.3,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "متى تأسست الشرطة الجزائرية؟",
+          "hit": true,
+          "rr": 0.5,
+          "latency_ms": 666.4,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ماهو تعداد سكان آيرلندا الجنوبية ؟",
+          "hit": true,
+          "rr": 0.3333,
+          "latency_ms": 733.4,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "ما أسرع حيوان في العالم؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 650.2,
+          "effective_mode": "hybrid"
+        },
+        {
+          "question": "أين تقع  ولاية البنجاب؟",
+          "hit": true,
+          "rr": 1.0,
+          "latency_ms": 723.2,
+          "effective_mode": "hybrid"
+        }
+      ]
+    }
+  },
+  "ragas": {
+    "faithfulness": 0.9184,
+    "answer_relevancy": 0.6462,
+    "context_precision": 0.9152,
+    "context_recall": 0.96
+  }
+}

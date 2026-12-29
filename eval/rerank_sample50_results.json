@@ -1,0 +1,16 @@
+{
+  "hybrid": {
+    "hit_at_1": 0.82,
+    "hit_at_3": 0.96,
+    "hit_at_5": 0.96,
+    "mrr_at_5": 0.8833,
+    "avg_latency_ms": 630.7
+  },
+  "hybrid+rerank": {
+    "hit_at_1": 0.98,
+    "hit_at_3": 0.98,
+    "hit_at_5": 0.98,
+    "mrr_at_5": 0.98,
+    "avg_latency_ms": 2454.9
+  }
+}

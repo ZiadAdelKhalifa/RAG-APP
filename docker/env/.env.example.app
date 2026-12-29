@@ -43,7 +43,7 @@ OPENROUTER_API_URL=https://openrouter.ai/api/v1
 # Models
 #############################
 
-GENERATION_MODEL_ID=openai/gpt-4o-mini
+GENERATION_MODEL_ID=openai/gpt-4.1-mini
 
 EMBEDDING_MODEL_ID=openai/text-embedding-3-small
 EMBEDDING_MODEL_SIZE=1536
@@ -61,6 +61,9 @@ VECTOR_DB_PATH=qdrant_db
 QDRANT_URL=http://qdrant:6333
 VECTOR_DB_DISTANCE_METHOD=cosine
 VECTOR_DB_PGVEC_INDEX_THRESHOLD=100
+RERANK_ENABLED=true
+RERANK_MODEL_ID=cohere/rerank-5-fast
+RERANK_TOP_K_CANDIDATES=20
 
 #############################
 # Language

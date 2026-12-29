@@ -1,0 +1,5 @@
+# Optional evaluation dependencies — install in a separate venv so they do not
+# conflict with src/requirements.txt (langchain==0.1.20).
+ragas>=0.2.0
+datasets>=2.18.0
+langchain-openai>=0.1.0

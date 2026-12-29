@@ -144,7 +144,11 @@ async def search_index(request: Request, project_id: int, search_request: Search
     )
 
     results = await nlp_controller.search_vector_db_collection(
-        project=project, text=search_request.text, limit=search_request.limit
+        project=project,
+        text=search_request.text,
+        limit=search_request.limit,
+        mode=search_request.mode,
+        rerank=search_request.rerank,
     )
 
     if not results:
@@ -158,6 +162,8 @@ async def search_index(request: Request, project_id: int, search_request: Search
     return JSONResponse(
         content={
             "signal": ResponseSignal.VECTORDB_SEARCH_SUCCESS.value,
+            "mode": nlp_controller.resolve_search_mode(search_request.mode),
+            "reranked": nlp_controller.should_rerank(search_request.rerank),
             "results": [ result.dict()  for result in results ]
         }
     )
@@ -184,6 +190,8 @@ async def answer_rag(request: Request, project_id: int, search_request: SearchRe
         project=project,
         query=search_request.text,
         limit=search_request.limit,
+        mode=search_request.mode,
+        rerank=search_request.rerank,
     )
 
     if not answer:
@@ -197,6 +205,8 @@ async def answer_rag(request: Request, project_id: int, search_request: SearchRe
     return JSONResponse(
         content={
             "signal": ResponseSignal.RAG_ANSWER_SUCCESS.value,
+            "mode": nlp_controller.resolve_search_mode(search_request.mode),
+            "reranked": nlp_controller.should_rerank(search_request.rerank),
             "answer": answer,
             "full_prompt": full_prompt,
             "chat_history": chat_history

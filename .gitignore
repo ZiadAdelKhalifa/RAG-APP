@@ -1,9 +1,13 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-eval/
 venv/
 .env
 src/.env
 docker/.env
 .pytest_cache/
 qdrant_db/
+eval/tydiqa_ar_corpus.txt
+eval/tydiqa_ar_passages.json
+eval/last_results.json

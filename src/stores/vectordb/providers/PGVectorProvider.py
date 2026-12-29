@@ -6,16 +6,57 @@ from typing import List
 from models.db_schemes import RetrievedDocument
 from sqlalchemy.sql import text as sql_text
 import json
+import re
+
+_AR_DIACRITICS = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u0640]")
+_SAFE_IDENT = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
+_MAX_LIMIT = 50
+
+
+def _validate_collection_name(collection_name: str) -> str:
+    if not collection_name or not _SAFE_IDENT.fullmatch(collection_name):
+        raise ValueError(f"Invalid collection identifier: {collection_name!r}")
+    return collection_name
+_STOPWORDS = {
+    "ما", "هو", "هي", "هل", "في", "من", "على", "الى", "عن", "مع", "كم", "كيف",
+    "متى", "اين", "لماذا", "التي", "الذي", "هذا", "هذه", "ذلك", "او", "و",
+    "the", "is", "are", "was", "were", "what", "who", "where", "when", "why", "how",
+    "in", "on", "at", "to", "for", "of", "and", "or", "a", "an",
+}
+
+def _build_tsquery(query: str) -> str:
+    cleaned = _AR_DIACRITICS.sub("", query or "")
+    cleaned = re.sub(r"[أإآٱ]", "ا", cleaned)
+    raw = [
+        t for t in re.findall(r"[\w\u0621-\u064A]+", cleaned)
+        if len(t) > 1 and t.lower() not in _STOPWORDS
+    ]
+    terms = []
+    seen = set()
+    for t in raw:
+        for cand in ([t, f"ال{t}"] if re.fullmatch(r"[\u0621-\u064A]{3,}", t) and not t.startswith("ال") else [t]):
+            key = cand.lower()
+            if key not in seen:
+                seen.add(key)
+                terms.append(cand)
+        if len(terms) >= 24:
+            break
+    return " | ".join(terms[:24])
 
 class PGVectorProvider(VectorDBInterface):
 
     def __init__(self, db_client, default_vector_size: int = 786,
-                       distance_method: str = None, index_threshold: int=100):
+                       distance_method: str = None, index_threshold: int = 100,
+                       hybrid_rrf_k: int = 10, hybrid_vec_weight: float = 0.8,
+                       hybrid_kw_weight: float = 0.2):
         
         self.db_client = db_client
         self.default_vector_size = default_vector_size
         
         self.index_threshold = index_threshold
+        self.hybrid_rrf_k = hybrid_rrf_k
+        self.hybrid_vec_weight = hybrid_vec_weight
+        self.hybrid_kw_weight = hybrid_kw_weight
 
         if distance_method == DistanceMethodEnums.COSINE.value:
             distance_method = PgVectorDistanceMethodEnums.COSINE.value
@@ -72,6 +113,7 @@ class PGVectorProvider(VectorDBInterface):
         return records
     
     async def get_collection_info(self, collection_name: str) -> dict:
+        _validate_collection_name(collection_name)
         async with self.db_client() as session:
             async with session.begin():
                 
@@ -102,6 +144,7 @@ class PGVectorProvider(VectorDBInterface):
                 }
             
     async def delete_collection(self, collection_name: str):
+        _validate_collection_name(collection_name)
         async with self.db_client() as session:
             async with session.begin():
                 self.logger.info(f"Deleting collection: {collection_name}")
@@ -114,6 +157,7 @@ class PGVectorProvider(VectorDBInterface):
     async def create_collection(self, collection_name: str,
                                       embedding_size: int,
                                       do_reset: bool = False):
+        _validate_collection_name(collection_name)
         
         if do_reset:
             _ = await self.delete_collection(collection_name=collection_name)
@@ -134,6 +178,13 @@ class PGVectorProvider(VectorDBInterface):
                         ')'
                     )
                     await session.execute(create_sql)
+                    text_col = PgVectorTableSchemeEnums.TEXT.value
+                    fts_idx_sql = sql_text(
+                        f"CREATE INDEX IF NOT EXISTS {collection_name}_fts_idx ON {collection_name} "
+                        f"USING GIN ((to_tsvector('arabic', COALESCE({text_col}, '')) || "
+                        f"to_tsvector('simple', COALESCE({text_col}, ''))))"
+                    )
+                    await session.execute(fts_idx_sql)
             
             return True
 
@@ -155,6 +206,7 @@ class PGVectorProvider(VectorDBInterface):
             
     async def create_vector_index(self, collection_name: str,
                                         index_type: str = PgVectorIndexTypeEnums.HNSW.value):
+        _validate_collection_name(collection_name)
         is_index_existed = await self.is_index_existed(collection_name=collection_name)
         if is_index_existed:
             return False
@@ -178,10 +230,19 @@ class PGVectorProvider(VectorDBInterface):
 
                 await session.execute(create_idx_sql)
 
+                text_col = PgVectorTableSchemeEnums.TEXT.value
+                fts_idx_sql = sql_text(
+                    f"CREATE INDEX IF NOT EXISTS {collection_name}_fts_idx ON {collection_name} "
+                    f"USING GIN ((to_tsvector('arabic', COALESCE({text_col}, '')) || "
+                    f"to_tsvector('simple', COALESCE({text_col}, ''))))"
+                )
+                await session.execute(fts_idx_sql)
+
                 self.logger.info(f"END: Created vector index for collection: {collection_name}")
 
     async def reset_vector_index(self, collection_name: str, 
                                        index_type: str = PgVectorIndexTypeEnums.HNSW.value) -> bool:
+        _validate_collection_name(collection_name)
         
         index_name = self.default_index_name(collection_name)
         async with self.db_client() as session:
@@ -275,6 +336,8 @@ class PGVectorProvider(VectorDBInterface):
         return True
     
     async def search_by_vector(self, collection_name: str, vector: list, limit: int):
+        _validate_collection_name(collection_name)
+        limit = max(1, min(int(limit), _MAX_LIMIT))
 
         is_collection_existed = await self.is_collection_existed(collection_name=collection_name)
         if not is_collection_existed:
@@ -301,3 +364,108 @@ class PGVectorProvider(VectorDBInterface):
                     )
                     for record in records
                 ]
+
+    async def search_by_keyword(self, collection_name: str, query_text: str, limit: int = 5):
+        _validate_collection_name(collection_name)
+        limit = max(1, min(int(limit), _MAX_LIMIT))
+        if not await self.is_collection_existed(collection_name=collection_name):
+            self.logger.error(f"Can not search for records in a non-existed collection: {collection_name}")
+            return False
+
+        tsquery = _build_tsquery(query_text)
+        if not tsquery:
+            return []
+
+        text_col = PgVectorTableSchemeEnums.TEXT.value
+        tsv_expr = f"(to_tsvector('arabic', COALESCE({text_col}, '')) || to_tsvector('simple', COALESCE({text_col}, '')))"
+        q_expr = "(to_tsquery('arabic', :tsq) || to_tsquery('simple', :tsq))"
+
+        try:
+            async with self.db_client() as session:
+                async with session.begin():
+                    sql = sql_text(
+                        f"SELECT {text_col} AS text, ts_rank_cd({tsv_expr}, {q_expr})::float AS score "
+                        f"FROM {collection_name} "
+                        f"WHERE {tsv_expr} @@ {q_expr} "
+                        f"ORDER BY score DESC "
+                        f"LIMIT :limit"
+                    )
+                    result = await session.execute(sql, {"tsq": tsquery, "limit": limit})
+                    return [
+                        RetrievedDocument(text=r.text, score=r.score)
+                        for r in result.fetchall()
+                    ]
+        except Exception as e:
+            self.logger.error(f"Keyword search failed on {collection_name}: {e}")
+            return []
+
+    async def hybrid_search(self, collection_name: str, query_text: str, vector: list,
+                            limit: int = 5, rrf_k: int | None = None,
+                            vec_weight: float | None = None, kw_weight: float | None = None):
+        _validate_collection_name(collection_name)
+        limit = max(1, min(int(limit), _MAX_LIMIT))
+        rrf_k = self.hybrid_rrf_k if rrf_k is None else rrf_k
+        vec_weight = self.hybrid_vec_weight if vec_weight is None else vec_weight
+        kw_weight = self.hybrid_kw_weight if kw_weight is None else kw_weight
+
+        if not await self.is_collection_existed(collection_name=collection_name):
+            self.logger.error(f"Can not search for records in a non-existed collection: {collection_name}")
+            return False
+
+        tsquery = _build_tsquery(query_text)
+        if not tsquery:
+            return await self.search_by_vector(collection_name=collection_name, vector=vector, limit=limit)
+
+        vector_str = "[" + ",".join(str(v) for v in vector) + "]"
+        candidates = max(limit * 4, 20)
+        id_col = PgVectorTableSchemeEnums.ID.value
+        text_col = PgVectorTableSchemeEnums.TEXT.value
+        vec_col = PgVectorTableSchemeEnums.VECTOR.value
+        tsv_expr = f"(to_tsvector('arabic', COALESCE({text_col}, '')) || to_tsvector('simple', COALESCE({text_col}, '')))"
+        q_expr = "(to_tsquery('arabic', :tsq) || to_tsquery('simple', :tsq))"
+
+        sql = sql_text(
+            f"WITH vec_ranked AS ("
+            f"  SELECT {id_col} AS id, {text_col} AS text, "
+            f"         ROW_NUMBER() OVER (ORDER BY {vec_col} <=> :vector ASC) AS r_vec "
+            f"  FROM {collection_name} "
+            f"  ORDER BY {vec_col} <=> :vector ASC "
+            f"  LIMIT :candidates"
+            f"), kw_ranked AS ("
+            f"  SELECT id, text, ROW_NUMBER() OVER (ORDER BY kw_score DESC) AS r_kw FROM ("
+            f"    SELECT {id_col} AS id, {text_col} AS text, "
+            f"           ts_rank_cd({tsv_expr}, {q_expr}) AS kw_score "
+            f"    FROM {collection_name} "
+            f"    WHERE {tsv_expr} @@ {q_expr} "
+            f"    ORDER BY kw_score DESC "
+            f"    LIMIT :candidates"
+            f"  ) kw_sub"
+            f") "
+            f"SELECT COALESCE(v.text, k.text) AS text, "
+            f"       (COALESCE(CAST(:w_vec AS double precision) / (CAST(:rrf_k AS double precision) + v.r_vec), 0.0) + "
+            f"        COALESCE(CAST(:w_kw AS double precision) / (CAST(:rrf_k AS double precision) + k.r_kw), 0.0))::float AS score "
+            f"FROM vec_ranked v "
+            f"FULL OUTER JOIN kw_ranked k ON v.id = k.id "
+            f"ORDER BY score DESC "
+            f"LIMIT :limit"
+        )
+
+        try:
+            async with self.db_client() as session:
+                async with session.begin():
+                    result = await session.execute(sql, {
+                        "vector": vector_str,
+                        "tsq": tsquery,
+                        "candidates": candidates,
+                        "rrf_k": rrf_k,
+                        "w_vec": vec_weight,
+                        "w_kw": kw_weight,
+                        "limit": limit,
+                    })
+                    return [
+                        RetrievedDocument(text=r.text, score=r.score)
+                        for r in result.fetchall()
+                    ]
+        except Exception as e:
+            self.logger.error(f"Hybrid search failed on {collection_name}: {e}")
+            return await self.search_by_vector(collection_name=collection_name, vector=vector, limit=limit)
