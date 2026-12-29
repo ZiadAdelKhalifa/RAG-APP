@@ -2,7 +2,7 @@ from fastapi import FastAPI, APIRouter, Depends
 import os
 from helpers.config import get_settings, Settings
 import logging
-from time import sleep
+import asyncio
 
 logger=logging.getLogger('uvicorn.error')
 base_router = APIRouter(
@@ -25,7 +25,7 @@ async def welcome(app_settings: Settings = Depends(get_settings)):
 async def send_reports(app_settings: Settings = Depends(get_settings)):
     for ix in range(15):
         logger.info(f"send email to user:{ix}")
-        sleep(3)
+        await asyncio.sleep(3)
     return{
         "success":True,
         "message":"sent 15 emails"

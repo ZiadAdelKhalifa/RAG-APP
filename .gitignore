@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+src/.env
+docker/.env
+docker/env/.env.*
+!docker/env/.env.example.*
+.pytest_cache/
+qdrant_db/
+src/celerybeat-schedule.*

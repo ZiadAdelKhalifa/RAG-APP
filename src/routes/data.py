@@ -107,8 +107,8 @@ async def process_endpoint(request: Request, project_id: int, process_request: P
 
     return JSONResponse(
         content={
-            "signal":ResponseSignal.PROCESSING_SUCCESS.value,
-            "task_id":task.id
+            "signal": ResponseSignal.PROCESSING_SUCCESS.value,
+            "task_id": task.id
         }
     )
 
@@ -129,8 +129,8 @@ async def process_and_push_endpoint(request: Request, project_id: int, process_r
 
     return JSONResponse(
         content={
-            "signal":ResponseSignal.PROCESSING_SUCCESS.value,
-            "task_id":task.id
+            "signal": ResponseSignal.PROCESS_AND_PUSH_WORKFLOW_READY.value,
+            "task_id": task.id
         }
     )
 

@@ -14,6 +14,8 @@ logger = logging.getLogger(__name__)
                  retry_kwargs={'max_retries': 3, 'countdown': 60}
                 )
 def push_after_process_task(self, prev_task_result):
+    if not prev_task_result:
+        raise ValueError("Previous processing task returned no result")
 
     project_id = prev_task_result.get("project_id")
     do_reset = prev_task_result.get("do_reset")
@@ -35,7 +37,7 @@ def push_after_process_task(self, prev_task_result):
                  retry_kwargs={'max_retries': 3, 'countdown': 60}
                 )
 def process_and_push_workflow(  self, project_id: int, 
-                                file_id: int, chunk_size: int,
+                                file_id: int | None, chunk_size: int,
                                 overlap_size: int, do_reset: int):
 
     workflow = chain(

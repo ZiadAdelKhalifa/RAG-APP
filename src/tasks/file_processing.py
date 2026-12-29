@@ -35,6 +35,7 @@ async def _process_project_files(task_instance, project_id: int,
 
     
     db_engine, vectordb_client = None, None
+    idempotency_manager, task_record = None, None
     
     try:
 
@@ -207,9 +208,8 @@ async def _process_project_files(task_instance, project_id: int,
             )
 
             if file_chunks is None or len(file_chunks) == 0:
-                
                 logger.error(f"No chunks for file_id: {file_id}")
-                pass
+                continue
 
             file_chunks_records = [
                 DataChunk(
@@ -250,6 +250,15 @@ async def _process_project_files(task_instance, project_id: int,
     
     except Exception as e:
         logger.error(f"Task failed: {str(e)}")
+        if idempotency_manager and task_record:
+            try:
+                await idempotency_manager.update_task_status(
+                    execution_id=task_record.execution_id,
+                    status='FAILURE',
+                    result={"error": str(e)}
+                )
+            except Exception as status_err:
+                logger.error(f"Failed to update task FAILURE status: {status_err}")
         raise
     finally:
         try:

@@ -82,40 +82,39 @@ async def _index_data_content(task_instance, project_id: int, do_reset: int):
 
         # setup batching
         total_chunks_count = await chunk_model.get_total_chunks_count(project_id=project.project_id)
-        pbar = tqdm(total=total_chunks_count, desc="Vector Indexing", position=0)
-
-        while has_records:
-            page_chunks = await chunk_model.get_poject_chunks(project_id=project.project_id, page_no=page_no)
-            if len(page_chunks):
-                page_no += 1
-            
-            if not page_chunks or len(page_chunks) == 0:
-                has_records = False
-                break
-
-            chunks_ids =  [ c.chunk_id for c in page_chunks ]
-            idx += len(page_chunks)
-            
-            is_inserted = await nlp_controller.index_into_vector_db(
-                project=project,
-                chunks=page_chunks,
-                chunks_ids=chunks_ids
-            )
-
-            if not is_inserted:
+        with tqdm(total=total_chunks_count, desc="Vector Indexing", position=0) as pbar:
+            while has_records:
+                page_chunks = await chunk_model.get_poject_chunks(project_id=project.project_id, page_no=page_no)
+                if len(page_chunks):
+                    page_no += 1
                 
+                if not page_chunks or len(page_chunks) == 0:
+                    has_records = False
+                    break
 
-                task_instance.update_state(
-                    state="FAILURE",
-                    meta={
-                        "signal": ResponseSignal.INSERT_INTO_VECTORDB_ERROR.value
-                    }
+                chunks_ids =  [ c.chunk_id for c in page_chunks ]
+                idx += len(page_chunks)
+                
+                is_inserted = await nlp_controller.index_into_vector_db(
+                    project=project,
+                    chunks=page_chunks,
+                    chunks_ids=chunks_ids
                 )
 
-                raise Exception(f"can not insert into vectorDB | project_id: {project_id}")
+                if not is_inserted:
+                    
 
-            pbar.update(len(page_chunks))
-            inserted_items_count += len(page_chunks)
+                    task_instance.update_state(
+                        state="FAILURE",
+                        meta={
+                            "signal": ResponseSignal.INSERT_INTO_VECTORDB_ERROR.value
+                        }
+                    )
+
+                    raise Exception(f"can not insert into vectorDB | project_id: {project_id}")
+
+                pbar.update(len(page_chunks))
+                inserted_items_count += len(page_chunks)
         
 
         task_instance.update_state(
