@@ -59,14 +59,14 @@ class PGVectorProvider(VectorDBInterface):
                 results = await session.execute(list_tbl, {"collection_name": collection_name})
                 record = results.scalar_one_or_none()
 
-        return record
+        return bool(record)
     
     async def list_all_collections(self) -> List:
         records = []
         async with self.db_client() as session:
             async with session.begin():
                 list_tbl = sql_text('SELECT tablename FROM pg_tables WHERE tablename LIKE :prefix')
-                results = await session.execute(list_tbl, {"prefix": self.pgvector_table_prefix})
+                results = await session.execute(list_tbl, {"prefix": f"{self.pgvector_table_prefix}%"})
                 records = results.scalars().all()
         
         return records
@@ -81,14 +81,14 @@ class PGVectorProvider(VectorDBInterface):
                     WHERE tablename = :collection_name
                 ''')
 
-                count_sql = sql_text(f'SELECT COUNT(*) FROM {collection_name}')
-
                 table_info = await session.execute(table_info_sql, {"collection_name": collection_name})
-                record_count = await session.execute(count_sql)
 
                 table_data = table_info.fetchone()
                 if not table_data:
                     return None
+
+                count_sql = sql_text(f'SELECT COUNT(*) FROM {collection_name}')
+                record_count = await session.execute(count_sql)
                 
                 return {
                     "table_info": {
@@ -108,7 +108,6 @@ class PGVectorProvider(VectorDBInterface):
 
                 delete_sql = sql_text(f'DROP TABLE IF EXISTS {collection_name}')
                 await session.execute(delete_sql)
-                await session.commit()
         
         return True
 
@@ -135,7 +134,6 @@ class PGVectorProvider(VectorDBInterface):
                         ')'
                     )
                     await session.execute(create_sql)
-                    await session.commit()
             
             return True
 
@@ -221,9 +219,8 @@ class PGVectorProvider(VectorDBInterface):
                     'metadata': metadata_json,
                     'chunk_id': record_id
                 })
-                await session.commit()
 
-                await self.create_vector_index(collection_name=collection_name)
+        await self.create_vector_index(collection_name=collection_name)
         
         return True
     
@@ -290,10 +287,10 @@ class PGVectorProvider(VectorDBInterface):
                 search_sql = sql_text(f'SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, 1 - ({PgVectorTableSchemeEnums.VECTOR.value} <=> :vector) as score'
                                       f' FROM {collection_name}'
                                       ' ORDER BY score DESC '
-                                      f'LIMIT {limit}'
+                                      'LIMIT :limit'
                                       )
                 
-                result = await session.execute(search_sql, {"vector": vector})
+                result = await session.execute(search_sql, {"vector": vector, "limit": limit})
 
                 records = result.fetchall()
 

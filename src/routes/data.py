@@ -84,7 +84,7 @@ async def upload_data(request: Request, project_id: int, file: UploadFile,
     return JSONResponse(
             content={
                 "signal": ResponseSignal.FILE_UPLOAD_SUCCESS.value,
-                "file_id": str(asset_record.asset_id),
+                "file_id": str(asset_record.asset_name),
             }
         )
 
@@ -167,7 +167,7 @@ async def process_endpoint(request: Request, project_id: int, process_request: P
 
 
         # delete associated collection
-        _ =request.app.vectordb_client.delete_collection(collection_name=collection_name)
+        _ = await request.app.vectordb_client.delete_collection(collection_name=collection_name)
         #delete associated chunks
         _ = await chunk_model.delete_chunks_by_project_id(
             project_id=project.project_id
