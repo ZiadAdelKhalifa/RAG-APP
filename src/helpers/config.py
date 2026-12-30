@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     LANGFUSE_PUBLIC_KEY: str | None = None
     LANGFUSE_SECRET_KEY: str | None = None
     LANGFUSE_BASE_URL: str | None = None
+    SECURITY_GUARDRAILS_ENABLED: bool = True
+    APP_API_KEY: str | None = None
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_REQUESTS_PER_MINUTE: int = 60
     
     GENERATION_MODEL_ID_LITERAL: List[str] | None = None
     GENERATION_MODEL_ID: str | None = None
@@ -48,6 +52,7 @@ class Settings(BaseSettings):
     RERANK_ENABLED: bool = False
     RERANK_MODEL_ID: str | None = "cohere/rerank-5-fast"
     RERANK_TOP_K_CANDIDATES: int = 20
+    RERANK_MIN_SCORE: float = 0.15
     RERANK_TIMEOUT_SECONDS: float = 15.0
     LLM_REQUEST_TIMEOUT_SECONDS: float = 30.0
     LLM_MAX_RETRIES: int = 2

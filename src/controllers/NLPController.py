@@ -1,4 +1,11 @@
 from .BaseController import BaseController
+from helpers.security import (
+    detect_prompt_injection,
+    detect_system_prompt_leak,
+    redact_pii,
+    sanitize_retrieved_chunks,
+)
+from utils.metrics import record_guardrail_event
 from models.db_schemes import Project, DataChunk, RetrievedDocument
 from stores.llm.LLMEnums import DocumentTypeEnum
 from typing import List
@@ -22,6 +29,7 @@ class NLPController(BaseController):
         self.embedding_client = embedding_client
         self.template_parser = template_parser
         self.rerank_client = rerank_client
+        self._last_reranked = False
 
     def create_collection_name(self, project_id: str):
         return f"collection_{self.vectordb_client.default_vector_size}_{project_id}".strip()
@@ -158,6 +166,7 @@ class NLPController(BaseController):
 
         # step1: get collection name & effective retrieval mode
         query_vector = None
+        self._last_reranked = False
         collection_name = self.create_collection_name(project_id=project.project_id)
         effective_mode = self.resolve_search_mode(mode)
         use_rerank = self.should_rerank(rerank)
@@ -172,7 +181,7 @@ class NLPController(BaseController):
             if not results:
                 return False
             if use_rerank:
-                results, _ = await self._rerank_documents(text, results, limit)
+                results, self._last_reranked = await self._rerank_documents(text, results, limit)
             return results
 
         # step2: get text embedding vector
@@ -207,7 +216,7 @@ class NLPController(BaseController):
             return False
 
         if use_rerank:
-            results, _ = await self._rerank_documents(text, results, limit)
+            results, self._last_reranked = await self._rerank_documents(text, results, limit)
 
         return results
     
@@ -216,6 +225,14 @@ class NLPController(BaseController):
                                   mode: str = "hybrid", rerank: bool | None = None):
         
         answer, full_prompt, chat_history = None, None, None
+        guardrails_on = bool(getattr(self.app_settings, "SECURITY_GUARDRAILS_ENABLED", True))
+
+        if guardrails_on:
+            rule = detect_prompt_injection(query)
+            if rule:
+                record_guardrail_event("prompt_injection")
+                logger.warning(f"Blocked prompt injection query ({rule}) on project_id={project.project_id}")
+                return "عذرًا، لا يمكن تنفيذ هذا الطلب لأسباب تتعلق بالأمان.", None, None
 
         # step1: retrieve related documents
         retrieved_documents = await self.search_vector_db_collection(
@@ -228,6 +245,30 @@ class NLPController(BaseController):
 
         if not retrieved_documents or len(retrieved_documents) == 0:
             return answer, full_prompt, chat_history
+
+        safe_query = query
+        if guardrails_on:
+            # Only apply score gate to calibrated reranker scores (not raw RRF scores ~0.01-0.09)
+            min_score = float(getattr(self.app_settings, "RERANK_MIN_SCORE", 0.0))
+            if self._last_reranked and min_score > 0:
+                top_score = max(float(getattr(d, "score", 0.0)) for d in retrieved_documents)
+                if top_score < min_score:
+                    record_guardrail_event("low_confidence")
+                    logger.info(f"Low rerank confidence ({top_score:.3f} < {min_score:.3f}), skipping LLM")
+                    return "عذرًا، لا توجد معلومات كافية وموثوقة في المستندات للإجابة على هذا السؤال.", None, None
+            retrieved_documents, dropped_chunks, chunk_pii = sanitize_retrieved_chunks(retrieved_documents)
+            if dropped_chunks:
+                record_guardrail_event("indirect_injection", dropped_chunks)
+                logger.warning(f"Dropped {dropped_chunks} retrieved chunk(s) with indirect prompt injection")
+            if chunk_pii:
+                record_guardrail_event("pii_redacted", chunk_pii)
+                logger.info(f"Redacted {chunk_pii} PII item(s) from retrieved context")
+            if not retrieved_documents:
+                return "عذرًا، لا توجد مستندات آمنة كافية للإجابة على هذا السؤال.", None, None
+            safe_query, query_pii = redact_pii(query)
+            if query_pii:
+                record_guardrail_event("pii_redacted", query_pii)
+                logger.info(f"Redacted {query_pii} PII item(s) from user query before LLM call")
         
         # step2: Construct LLM prompt
         system_prompt = self.template_parser.get("rag", "system_prompt")
@@ -241,7 +282,7 @@ class NLPController(BaseController):
         ])
 
         footer_prompt = self.template_parser.get("rag", "footer_prompt", {
-            "query": query
+            "query": safe_query
         })
 
         # step3: Construct Generation Client Prompts
@@ -259,6 +300,16 @@ class NLPController(BaseController):
             prompt=full_prompt,
             chat_history=chat_history
         )
+
+        if guardrails_on and answer:
+            if detect_system_prompt_leak(answer, system_prompt):
+                record_guardrail_event("output_leak")
+                logger.warning("Blocked system prompt leak in generated answer")
+                return "عذرًا، تم حجب الإجابة لأسباب تتعلق بالأمان.", full_prompt, chat_history
+            answer, out_pii = redact_pii(answer)
+            if out_pii:
+                record_guardrail_event("pii_redacted", out_pii)
+                logger.info(f"Redacted {out_pii} PII item(s) from generated answer")
 
         return answer, full_prompt, chat_history
 

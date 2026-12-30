@@ -4,6 +4,7 @@ import httpx
 import logging
 from routes import base, data, nlp
 from helpers.config import get_settings
+from helpers.security import SlidingWindowRateLimiter, verify_api_key
 from stores.llm.LLMProviderFactory import LLMProviderFactory
 from stores.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 from stores.llm.templates.template_parser import TemplateParser
@@ -11,14 +12,49 @@ from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 
 # Import metrics setup
-from utils.metrics import setup_metrics
+from utils.metrics import record_guardrail_event, setup_metrics
 from langfuse import get_client
 
 logger = logging.getLogger("uvicorn.error")
 
 app = FastAPI()
 
-# Setup Prometheus metrics
+_PROTECTED_PREFIXES = ("/api/v1/data", "/api/v1/nlp")
+
+
+@app.middleware("http")
+async def security_middleware(request: Request, call_next):
+    path = request.url.path
+    if path.startswith(_PROTECTED_PREFIXES):
+        settings = getattr(app, "security_settings", None)
+        if settings is None:
+            settings = get_settings()
+        api_key = request.headers.get("X-API-Key")
+        if not verify_api_key(api_key, settings.APP_API_KEY):
+            record_guardrail_event("auth_failed")
+            return JSONResponse(status_code=401, content={"signal": "unauthorized"})
+        if settings.RATE_LIMIT_ENABLED:
+            limiter = getattr(app, "rate_limiter", None)
+            if limiter is None:
+                limiter = SlidingWindowRateLimiter(
+                    max_requests=settings.RATE_LIMIT_REQUESTS_PER_MINUTE,
+                    window_seconds=60,
+                )
+                app.rate_limiter = limiter
+            forwarded = request.headers.get("X-Forwarded-For", "")
+            client_id = api_key or (forwarded.split(",")[0].strip() if forwarded else None) or (request.client.host if request.client else "unknown")
+            allowed, retry_after = limiter.allow(client_id)
+            if not allowed:
+                record_guardrail_event("rate_limited")
+                return JSONResponse(
+                    status_code=429,
+                    content={"signal": "rate_limit_exceeded"},
+                    headers={"Retry-After": str(retry_after)},
+                )
+    return await call_next(request)
+
+
+# Register Prometheus after security_middleware so 401/429 responses are tracked too
 setup_metrics(app)
 
 
@@ -30,6 +66,11 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 async def startup_span():
     settings = get_settings()
+    app.security_settings = settings
+    app.rate_limiter = SlidingWindowRateLimiter(
+        max_requests=settings.RATE_LIMIT_REQUESTS_PER_MINUTE,
+        window_seconds=60,
+    )
 
     postgres_conn = f"postgresql+asyncpg://{settings.POSTGRES_USERNAME}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_MAIN_DATABASE}"
 

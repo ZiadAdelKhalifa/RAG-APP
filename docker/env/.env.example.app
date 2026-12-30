@@ -48,6 +48,16 @@ LANGFUSE_SECRET_KEY=
 LANGFUSE_BASE_URL=https://cloud.langfuse.com
 
 #############################
+# Security & Rate Limiting
+#############################
+
+SECURITY_GUARDRAILS_ENABLED=true
+# Leave empty to disable API key auth in local dev; set a strong random key in production
+APP_API_KEY=
+RATE_LIMIT_ENABLED=true
+RATE_LIMIT_REQUESTS_PER_MINUTE=60
+
+#############################
 # Models
 #############################
 
@@ -72,6 +82,7 @@ VECTOR_DB_PGVEC_INDEX_THRESHOLD=100
 RERANK_ENABLED=true
 RERANK_MODEL_ID=cohere/rerank-5-fast
 RERANK_TOP_K_CANDIDATES=20
+RERANK_MIN_SCORE=0.15
 RERANK_TIMEOUT_SECONDS=15
 LLM_REQUEST_TIMEOUT_SECONDS=30
 LLM_MAX_RETRIES=2
