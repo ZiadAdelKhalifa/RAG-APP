@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+import httpx
+import logging
 from routes import base, data, nlp
 from helpers.config import get_settings
 from stores.llm.LLMProviderFactory import LLMProviderFactory
@@ -9,11 +12,20 @@ from sqlalchemy.orm import sessionmaker
 
 # Import metrics setup
 from utils.metrics import setup_metrics
+from langfuse import get_client
+
+logger = logging.getLogger("uvicorn.error")
 
 app = FastAPI()
 
 # Setup Prometheus metrics
 setup_metrics(app)
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception(f"Unhandled error on {request.method} {request.url.path}: {exc}")
+    return JSONResponse(status_code=500, content={"signal": "internal_server_error"})
 
 
 async def startup_span():
@@ -48,11 +60,33 @@ async def startup_span():
         language=settings.PRIMARY_LANG,
         default_language=settings.DEFAULT_LANG,
     )
+    app.rerank_client = httpx.AsyncClient(
+        timeout=httpx.Timeout(
+            settings.RERANK_TIMEOUT_SECONDS,
+            connect=min(5.0, settings.RERANK_TIMEOUT_SECONDS),
+        )
+    )
 
 
 async def shutdown_span():
-    await app.db_engine.dispose()
-    await app.vectordb_client.disconnect()
+    for resource_name, method_name in (
+        ("rerank_client", "aclose"),
+        ("generation_client", "close"),
+        ("embedding_client", "close"),
+        ("db_engine", "dispose"),
+        ("vectordb_client", "disconnect"),
+    ):
+        resource = getattr(app, resource_name, None)
+        closer = getattr(resource, method_name, None) if resource is not None else None
+        if closer is not None:
+            try:
+                await closer()
+            except Exception as e:
+                logger.warning(f"Error closing {resource_name}: {e}")
+    try:
+        get_client().flush()
+    except Exception as e:
+        logger.warning(f"Error flushing Langfuse: {e}")
 
 app.on_event("startup")(startup_span)
 app.on_event("shutdown")(shutdown_span)

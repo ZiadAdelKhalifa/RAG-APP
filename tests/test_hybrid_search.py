@@ -68,7 +68,7 @@ def test_controller_routing_and_qdrant_fallback():
     async def _run():
         with patch("controllers.BaseController.get_settings", return_value=_dummy_settings()):
             emb = MagicMock()
-            emb.embed_text.return_value = [[0.1, 0.2]]
+            emb.embed_text = AsyncMock(return_value=[[0.1, 0.2]])
             pg = MagicMock(default_vector_size=1536)
             pg.search_by_keyword = AsyncMock(return_value=["kw"])
             pg.hybrid_search = AsyncMock(return_value=["hyb"])
@@ -117,31 +117,118 @@ def test_pgvector_error_fallback():
 
 
 def test_reranker_reorders_and_falls_back_on_error():
+    import httpx
     from models.db_schemes import RetrievedDocument
 
-    settings = _dummy_settings(
-        OPENROUTER_API_KEY="dummy-key",
-        OPENROUTER_API_URL="https://openrouter.ai/api/v1",
-        RERANK_ENABLED=True,
-        RERANK_MODEL_ID="cohere/rerank-5-fast",
-    )
-    with patch("controllers.BaseController.get_settings", return_value=settings):
-        ctrl = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock())
-    assert ctrl.should_rerank(None) is True
-    assert ctrl.should_rerank(False) is False
+    async def _run():
+        settings = _dummy_settings(
+            OPENROUTER_API_KEY="dummy-key",
+            OPENROUTER_API_URL="https://openrouter.ai/api/v1",
+            RERANK_ENABLED=True,
+            RERANK_MODEL_ID="cohere/rerank-5-fast",
+            LLM_MAX_RETRIES=2,
+            RERANK_TIMEOUT_SECONDS=5.0,
+        )
+        docs = [
+            RetrievedDocument(text="doc0", score=0.9),
+            RetrievedDocument(text="doc1", score=0.5),
+        ]
 
-    docs = [
-        RetrievedDocument(text="doc0", score=0.9),
-        RetrievedDocument(text="doc1", score=0.5),
-    ]
-    fake_resp = MagicMock()
-    fake_resp.__enter__.return_value.read.return_value = (
-        b'{"results":[{"index":1,"relevance_score":0.95},{"index":0,"relevance_score":0.1}]}'
-    )
-    with patch("urllib.request.urlopen", return_value=fake_resp):
-        ranked, ok = ctrl._rerank_documents("q", docs, top_n=2)
-    assert ok is True and [d.text for d in ranked] == ["doc1", "doc0"] and ranked[0].score == 0.95
+        # Reorder success path
+        ok_resp = httpx.Response(
+            200,
+            json={"results": [{"index": 1, "relevance_score": 0.95}, {"index": 0, "relevance_score": 0.1}]},
+            request=httpx.Request("POST", "https://openrouter.ai/api/v1/rerank"),
+        )
+        ok_client = MagicMock()
+        ok_client.post = AsyncMock(return_value=ok_resp)
+        with patch("controllers.BaseController.get_settings", return_value=settings):
+            ctrl = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=ok_client)
+        assert ctrl.should_rerank(None) is True
+        assert ctrl.should_rerank(False) is False
+        ranked, ok = await ctrl._rerank_documents("q", docs, top_n=2)
+        assert ok is True and [d.text for d in ranked] == ["doc1", "doc0"] and ranked[0].score == 0.95
 
-    with patch("urllib.request.urlopen", side_effect=RuntimeError("timeout")):
-        fallback, ok = ctrl._rerank_documents("q", docs, top_n=1)
-    assert ok is False and [d.text for d in fallback] == ["doc0"]
+        # Transient 429 retries with backoff then succeeds
+        req = httpx.Request("POST", "https://openrouter.ai/api/v1/rerank")
+        retry_client = MagicMock()
+        retry_client.post = AsyncMock(side_effect=[httpx.Response(429, request=req), ok_resp])
+        with patch("controllers.BaseController.get_settings", return_value=settings):
+            ctrl_retry = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=retry_client)
+        with patch("controllers.NLPController.asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
+            ranked, ok = await ctrl_retry._rerank_documents("q", docs, top_n=2)
+        assert ok is True and retry_client.post.await_count == 2 and mock_sleep.await_count == 1
+
+        # Non-retryable 400 fails fast without sleeping
+        bad_client = MagicMock()
+        bad_client.post = AsyncMock(return_value=httpx.Response(400, request=req))
+        with patch("controllers.BaseController.get_settings", return_value=settings):
+            ctrl_bad = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=bad_client)
+        with patch("controllers.NLPController.asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
+            fallback, ok = await ctrl_bad._rerank_documents("q", docs, top_n=1)
+        assert ok is False and [d.text for d in fallback] == ["doc0"] and bad_client.post.await_count == 1 and mock_sleep.await_count == 0
+
+        # Exhausted timeouts fall back cleanly to retrieval order
+        to_client = MagicMock()
+        to_client.post = AsyncMock(side_effect=httpx.ReadTimeout("timeout"))
+        with patch("controllers.BaseController.get_settings", return_value=settings):
+            ctrl_to = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=to_client)
+        with patch("controllers.NLPController.asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
+            fallback, ok = await ctrl_to._rerank_documents("q", docs, top_n=1)
+        assert ok is False and [d.text for d in fallback] == ["doc0"] and to_client.post.await_count == 3 and mock_sleep.await_count == 2
+
+    asyncio.run(_run())
+
+
+def test_reranker_concurrent_non_blocking():
+    import time
+    import httpx
+    from models.db_schemes import RetrievedDocument
+
+    async def _slow_post(*args, **kwargs):
+        await asyncio.sleep(0.2)
+        return httpx.Response(
+            200,
+            json={"results": [{"index": 0, "relevance_score": 0.9}, {"index": 1, "relevance_score": 0.2}]},
+            request=httpx.Request("POST", "https://openrouter.ai/api/v1/rerank"),
+        )
+
+    async def _run():
+        settings = _dummy_settings(
+            OPENROUTER_API_KEY="dummy-key",
+            OPENROUTER_API_URL="https://openrouter.ai/api/v1",
+            RERANK_ENABLED=True,
+            RERANK_MODEL_ID="cohere/rerank-5-fast",
+        )
+        client = MagicMock()
+        client.post = AsyncMock(side_effect=_slow_post)
+        with patch("controllers.BaseController.get_settings", return_value=settings):
+            ctrl = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=client)
+        docs = [RetrievedDocument(text="a", score=0.5), RetrievedDocument(text="b", score=0.4)]
+        t0 = time.perf_counter()
+        results = await asyncio.gather(*(ctrl._rerank_documents("q", docs, top_n=1) for _ in range(5)))
+        elapsed = time.perf_counter() - t0
+        assert all(ok for _, ok in results)
+        # 5 concurrent 0.2s calls complete in ~0.2s rather than 1.0s
+        assert elapsed < 0.5, f"expected concurrent execution, got {elapsed:.2f}s"
+
+    asyncio.run(_run())
+
+
+def test_openrouter_provider_timeout_retry_and_error_handling():
+    from stores.llm.providers.OpenRouterProvider import OpenRouterProvider
+
+    async def _run():
+        p = OpenRouterProvider(api_key="dummy", request_timeout=12.0, max_retries=3)
+        assert p.client.max_retries == 3
+        assert p.client.timeout.read == 12.0
+        p.set_generation_model("openai/gpt-4.1-mini")
+        p.set_embedding_model("openai/text-embedding-3-small", 1536)
+
+        with patch.object(p.client.chat.completions, "create", new_callable=AsyncMock, side_effect=RuntimeError("boom")):
+            assert await p.generate_text("hi") is None
+        with patch.object(p.client.embeddings, "create", new_callable=AsyncMock, side_effect=RuntimeError("boom")):
+            assert await p.embed_text("hi") is None
+        await p.close()
+
+    asyncio.run(_run())

@@ -40,6 +40,14 @@ OPENROUTER_API_KEY=
 OPENROUTER_API_URL=https://openrouter.ai/api/v1
 
 #############################
+# Observability (Langfuse)
+#############################
+
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
+
+#############################
 # Models
 #############################
 
@@ -64,6 +72,9 @@ VECTOR_DB_PGVEC_INDEX_THRESHOLD=100
 RERANK_ENABLED=true
 RERANK_MODEL_ID=cohere/rerank-5-fast
 RERANK_TOP_K_CANDIDATES=20
+RERANK_TIMEOUT_SECONDS=15
+LLM_REQUEST_TIMEOUT_SECONDS=30
+LLM_MAX_RETRIES=2
 
 #############################
 # Language

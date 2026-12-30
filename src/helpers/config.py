@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     COHERE_API_KEY: str | None = None
     OPENROUTER_API_KEY: str | None = None
     OPENROUTER_API_URL: str | None = None
+    LANGFUSE_PUBLIC_KEY: str | None = None
+    LANGFUSE_SECRET_KEY: str | None = None
+    LANGFUSE_BASE_URL: str | None = None
     
     GENERATION_MODEL_ID_LITERAL: List[str] | None = None
     GENERATION_MODEL_ID: str | None = None
@@ -45,6 +48,9 @@ class Settings(BaseSettings):
     RERANK_ENABLED: bool = False
     RERANK_MODEL_ID: str | None = "cohere/rerank-5-fast"
     RERANK_TOP_K_CANDIDATES: int = 20
+    RERANK_TIMEOUT_SECONDS: float = 15.0
+    LLM_REQUEST_TIMEOUT_SECONDS: float = 30.0
+    LLM_MAX_RETRIES: int = 2
 
     PRIMARY_LANG: str = "en"
     DEFAULT_LANG: str = "en"

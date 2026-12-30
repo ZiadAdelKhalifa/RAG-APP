@@ -1,6 +1,7 @@
 from ..LLMinterface import LLMInterface
 from ..LLMEnums import OpenRouterEnums
-from openai import OpenAI
+from langfuse.openai import AsyncOpenAI
+import httpx
 import logging
 from typing import List, Union
 
@@ -14,6 +15,8 @@ class OpenRouterProvider(LLMInterface):
         default_input_max_characters: int = 1000,
         default_generation_max_output_tokens: int = 1000,
         default_generation_temperature: float = 0.1,
+        request_timeout: float = 30.0,
+        max_retries: int = 2,
     ):
 
         self.api_key = api_key
@@ -31,9 +34,14 @@ class OpenRouterProvider(LLMInterface):
         self.embedding_model_id = None
         self.embedding_size = None
 
-        self.client = OpenAI(
+        self.request_timeout = request_timeout
+        self.max_retries = max_retries
+        # AsyncOpenAI handles exponential backoff + jitter on 429/5xx/timeouts natively
+        self.client = AsyncOpenAI(
             api_key=self.api_key,
             base_url=self.api_url,
+            timeout=httpx.Timeout(request_timeout, connect=min(5.0, request_timeout)),
+            max_retries=max_retries,
         )
 
         self.enums = OpenRouterEnums
@@ -50,10 +58,10 @@ class OpenRouterProvider(LLMInterface):
     def process_text(self, text: str):
         return text[: self.default_input_max_characters].strip()
 
-    def generate_text(
+    async def generate_text(
         self,
         prompt: str,
-        chat_history: list = [],
+        chat_history: list = None,
         max_output_tokens: int = None,
         temperature: float = None,
     ):
@@ -74,7 +82,7 @@ class OpenRouterProvider(LLMInterface):
             else self.default_generation_temperature
         )
 
-        messages = list(chat_history)
+        messages = list(chat_history or [])
         messages.append(
             {
                 "role": "user",
@@ -82,19 +90,27 @@ class OpenRouterProvider(LLMInterface):
             }
         )
 
-        response = self.client.chat.completions.create(
-            model=self.generation_model_id,
-            messages=messages,
-            max_tokens=max_output_tokens,
-            temperature=temperature,
-        )
+        try:
+            response = await self.client.chat.completions.create(
+                model=self.generation_model_id,
+                messages=messages,
+                max_tokens=max_output_tokens,
+                temperature=temperature,
+            )
+        except Exception as e:
+            self.logger.error(f"OpenRouter generation failed: {e}")
+            return None
+
+        if not response or not response.choices or not response.choices[0].message:
+            self.logger.error("Empty generation response from OpenRouter")
+            return None
 
         return response.choices[0].message.content
 
-    def embed_text(
-    self,
-    text: Union[str, List[str]],
-    document_type: str = None,
+    async def embed_text(
+        self,
+        text: Union[str, List[str]],
+        document_type: str = None,
     ):
 
         if not self.embedding_model_id:
@@ -104,14 +120,23 @@ class OpenRouterProvider(LLMInterface):
         if isinstance(text, str):
             text = [text]
 
-        response = self.client.embeddings.create(
-            model=self.embedding_model_id,
-            input=text,
-        )
+        try:
+            response = await self.client.embeddings.create(
+                model=self.embedding_model_id,
+                input=text,
+            )
+        except Exception as e:
+            self.logger.error(f"OpenRouter embedding failed: {e}")
+            return None
 
-        embeddings = [item.embedding for item in response.data]
+        if not response or not response.data:
+            self.logger.error("Empty embedding response from OpenRouter")
+            return None
 
-        return embeddings
+        return [item.embedding for item in response.data]
+
+    async def close(self):
+        await self.client.close()
 
     def construct_prompt(self, prompt: str, role: str):
         return {

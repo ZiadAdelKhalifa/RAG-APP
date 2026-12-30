@@ -123,18 +123,22 @@ def run_ragas(base_url: str, project_id: int, dataset: list[dict], mode: str, k:
         api_key=api_key,
         base_url=base_api,
         temperature=0,
+        request_timeout=45,
+        max_retries=2,
     )
     embeddings = OpenAIEmbeddings(
         model=os.getenv("EVAL_EMBEDDING_MODEL", "openai/text-embedding-3-small"),
         api_key=api_key,
         base_url=base_api,
+        request_timeout=45,
+        max_retries=2,
     )
     scores = evaluate(
         Dataset.from_dict(rows),
         metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
         llm=llm,
         embeddings=embeddings,
-        run_config=RunConfig(max_workers=4, max_retries=3, timeout=90),
+        run_config=RunConfig(max_workers=4, max_retries=2, timeout=60),
     )
     df = scores.to_pandas()
     means = df.select_dtypes(include="number").mean(numeric_only=True).to_dict()

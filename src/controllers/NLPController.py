@@ -2,22 +2,26 @@ from .BaseController import BaseController
 from models.db_schemes import Project, DataChunk, RetrievedDocument
 from stores.llm.LLMEnums import DocumentTypeEnum
 from typing import List
+import asyncio
+import httpx
 import json
 import logging
-import urllib.request
+import random
+from langfuse import observe
 
 logger = logging.getLogger("uvicorn.error")
 
 class NLPController(BaseController):
 
     def __init__(self, vectordb_client, generation_client, 
-                 embedding_client, template_parser):
+                 embedding_client, template_parser, rerank_client=None):
         super().__init__()
 
         self.vectordb_client = vectordb_client
         self.generation_client = generation_client
         self.embedding_client = embedding_client
         self.template_parser = template_parser
+        self.rerank_client = rerank_client
 
     def create_collection_name(self, project_id: str):
         return f"collection_{self.vectordb_client.default_vector_size}_{project_id}".strip()
@@ -44,8 +48,8 @@ class NLPController(BaseController):
         # step2: manage items
         texts = [ c.chunk_text for c in chunks ]
         metadata = [ c.chunk_metadata for c in  chunks]
-        vectors = self.embedding_client.embed_text(text=texts, 
-                                                  document_type=DocumentTypeEnum.DOCUMENT.value)
+        vectors = await self.embedding_client.embed_text(text=texts, 
+                                                         document_type=DocumentTypeEnum.DOCUMENT.value)
         if not vectors or len(vectors) != len(texts):
             return False
 
@@ -78,7 +82,8 @@ class NLPController(BaseController):
         use_rerank = self.app_settings.RERANK_ENABLED if rerank is None else rerank
         return bool(use_rerank and self.app_settings.OPENROUTER_API_KEY and self.app_settings.RERANK_MODEL_ID)
 
-    def _rerank_documents(self, query: str, docs: list, top_n: int) -> tuple[list, bool]:
+    @observe(name="rag-rerank", as_type="span")
+    async def _rerank_documents(self, query: str, docs: list, top_n: int) -> tuple[list, bool]:
         if not docs or len(docs) <= 1:
             return docs[:top_n], False
         api_key = self.app_settings.OPENROUTER_API_KEY
@@ -93,32 +98,61 @@ class NLPController(BaseController):
             "documents": [d.text for d in docs],
             "top_n": min(top_n, len(docs)),
         }
-        req = urllib.request.Request(
-            f"{base_url}/rerank",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            method="POST",
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        }
+        timeout_s = float(getattr(self.app_settings, "RERANK_TIMEOUT_SECONDS", 15.0))
+        max_retries = int(getattr(self.app_settings, "LLM_MAX_RETRIES", 2))
+        retryable_statuses = (429, 500, 502, 503, 504)
+        owns_client = self.rerank_client is None
+        client = self.rerank_client or httpx.AsyncClient(
+            timeout=httpx.Timeout(timeout_s, connect=min(5.0, timeout_s))
         )
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8", "replace"))
-            ranked = []
-            for item in data.get("results", []):
-                idx = item.get("index")
-                if isinstance(idx, int) and 0 <= idx < len(docs):
-                    ranked.append(RetrievedDocument(
-                        text=docs[idx].text,
-                        score=float(item.get("relevance_score", 0.0)),
-                    ))
-            if ranked:
-                return ranked[:top_n], True
-        except Exception as e:
-            logger.warning(f"Rerank failed, falling back to retrieval order: {e}")
+            for attempt in range(max_retries + 1):
+                try:
+                    resp = await client.post(f"{base_url}/rerank", json=payload, headers=headers)
+                    if resp.status_code in retryable_statuses:
+                        raise httpx.HTTPStatusError(
+                            f"retryable status {resp.status_code}",
+                            request=resp.request,
+                            response=resp,
+                        )
+                    resp.raise_for_status()
+                    data = resp.json()
+                    ranked = []
+                    for item in data.get("results", []):
+                        idx = item.get("index")
+                        if isinstance(idx, int) and 0 <= idx < len(docs):
+                            ranked.append(RetrievedDocument(
+                                text=docs[idx].text,
+                                score=float(item.get("relevance_score", 0.0)),
+                            ))
+                    if ranked:
+                        return ranked[:top_n], True
+                    return docs[:top_n], False
+                except (httpx.TimeoutException, httpx.TransportError, httpx.HTTPStatusError) as e:
+                    is_retryable = (
+                        not isinstance(e, httpx.HTTPStatusError)
+                        or e.response.status_code in retryable_statuses
+                    )
+                    if not is_retryable or attempt >= max_retries:
+                        logger.warning(f"Rerank failed (attempt {attempt + 1}/{max_retries + 1}), falling back: {e}")
+                        break
+                    # Exponential backoff with jitter avoids synchronized retry storms
+                    delay = min(4.0, 0.5 * (2 ** attempt)) + random.uniform(0, 0.25)
+                    logger.warning(f"Rerank transient error (attempt {attempt + 1}/{max_retries + 1}), retrying in {delay:.2f}s: {e}")
+                    await asyncio.sleep(delay)
+                except Exception as e:
+                    logger.warning(f"Rerank failed, falling back to retrieval order: {e}")
+                    break
+        finally:
+            if owns_client:
+                await client.aclose()
         return docs[:top_n], False
 
+    @observe(name="rag-search", as_type="retriever")
     async def search_vector_db_collection(self, project: Project, text: str, limit: int = 10,
                                           mode: str = "hybrid", rerank: bool | None = None):
 
@@ -138,12 +172,12 @@ class NLPController(BaseController):
             if not results:
                 return False
             if use_rerank:
-                results, _ = self._rerank_documents(text, results, limit)
+                results, _ = await self._rerank_documents(text, results, limit)
             return results
 
         # step2: get text embedding vector
-        vectors = self.embedding_client.embed_text(text=text, 
-                                                 document_type=DocumentTypeEnum.QUERY.value)
+        vectors = await self.embedding_client.embed_text(text=text, 
+                                                         document_type=DocumentTypeEnum.QUERY.value)
 
         if not vectors or len(vectors) == 0:
             return False
@@ -173,10 +207,11 @@ class NLPController(BaseController):
             return False
 
         if use_rerank:
-            results, _ = self._rerank_documents(text, results, limit)
+            results, _ = await self._rerank_documents(text, results, limit)
 
         return results
     
+    @observe(name="rag-answer", as_type="chain")
     async def answer_rag_question(self, project: Project, query: str, limit: int = 10,
                                   mode: str = "hybrid", rerank: bool | None = None):
         
@@ -220,7 +255,7 @@ class NLPController(BaseController):
         full_prompt = "\n\n".join([ documents_prompts,  footer_prompt])
 
         # step4: Retrieve the Answer
-        answer = self.generation_client.generate_text(
+        answer = await self.generation_client.generate_text(
             prompt=full_prompt,
             chat_history=chat_history
         )

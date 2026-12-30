@@ -141,6 +141,7 @@ async def search_index(request: Request, project_id: int, search_request: Search
         generation_client=request.app.generation_client,
         embedding_client=request.app.embedding_client,
         template_parser=request.app.template_parser,
+        rerank_client=getattr(request.app, "rerank_client", None),
     )
 
     results = await nlp_controller.search_vector_db_collection(
@@ -184,6 +185,7 @@ async def answer_rag(request: Request, project_id: int, search_request: SearchRe
         generation_client=request.app.generation_client,
         embedding_client=request.app.embedding_client,
         template_parser=request.app.template_parser,
+        rerank_client=getattr(request.app, "rerank_client", None),
     )
 
     answer, full_prompt, chat_history = await nlp_controller.answer_rag_question(
