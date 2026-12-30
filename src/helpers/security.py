@@ -1,8 +1,14 @@
 from collections import defaultdict, deque
+import hashlib
 import hmac
+import logging
+import math
 import re
 import time
 from typing import Iterable
+import uuid
+
+logger = logging.getLogger("uvicorn.error")
 
 _AR_STRIP = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0640]")
 _AR_HAMZA = re.compile(r"[أإآ]")
@@ -115,7 +121,7 @@ def verify_api_key(provided: str | None, expected: str | None) -> bool:
     return hmac.compare_digest(provided.encode("utf-8"), expected.encode("utf-8"))
 
 
-# shortcut: in-memory per-worker sliding window; move to Redis for multi-worker/multi-instance deployments
+# fallback used when REDIS_URL is unset or Redis is temporarily unreachable
 class SlidingWindowRateLimiter:
     def __init__(self, max_requests: int = 60, window_seconds: int = 60):
         self.max_requests = max(1, int(max_requests))
@@ -143,3 +149,78 @@ class SlidingWindowRateLimiter:
 
         bucket.append(ts)
         return True, 0
+
+
+_REDIS_SLIDING_WINDOW_LUA = """
+local key = KEYS[1]
+local now_ms = tonumber(ARGV[1])
+local window_ms = tonumber(ARGV[2])
+local max_req = tonumber(ARGV[3])
+local member = ARGV[4]
+local cutoff = now_ms - window_ms
+redis.call('ZREMRANGEBYSCORE', key, '-inf', cutoff)
+local count = redis.call('ZCARD', key)
+if count >= max_req then
+  local oldest = redis.call('ZRANGE', key, 0, 0, 'WITHSCORES')
+  local oldest_ms = tonumber(oldest[2]) or now_ms
+  local retry_ms = math.max(1000, window_ms - (now_ms - oldest_ms))
+  return {0, retry_ms}
+end
+redis.call('ZADD', key, now_ms, member)
+redis.call('PEXPIRE', key, window_ms + 1000)
+return {1, 0}
+"""
+
+
+class RedisSlidingWindowRateLimiter:
+    def __init__(
+        self,
+        redis_url: str | None = None,
+        max_requests: int = 60,
+        window_seconds: int = 60,
+        redis_client=None,
+        fallback: SlidingWindowRateLimiter | None = None,
+        key_prefix: str = "rag:rl:",
+    ):
+        self.max_requests = max(1, int(max_requests))
+        self.window_seconds = max(1, int(window_seconds))
+        self.key_prefix = key_prefix
+        self.fallback = fallback or SlidingWindowRateLimiter(self.max_requests, self.window_seconds)
+        if redis_client is not None:
+            self._redis = redis_client
+        else:
+            import redis.asyncio as aioredis
+            self._redis = aioredis.from_url(
+                redis_url,
+                decode_responses=True,
+                socket_connect_timeout=1.5,
+                socket_timeout=1.5,
+            )
+
+    def _hash_key(self, raw_key: str) -> str:
+        digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()[:16]
+        return f"{self.key_prefix}{digest}"
+
+    async def allow(self, key: str, now_ms: int | None = None) -> tuple[bool, int]:
+        ts_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
+        window_ms = self.window_seconds * 1000
+        member = f"{ts_ms}:{uuid.uuid4().hex[:8]}"
+        try:
+            res = await self._redis.eval(
+                _REDIS_SLIDING_WINDOW_LUA,
+                1,
+                self._hash_key(key),
+                ts_ms,
+                window_ms,
+                self.max_requests,
+                member,
+            )
+            allowed = bool(int(res[0]))
+            retry_after = 0 if allowed else max(1, int(math.ceil(int(res[1]) / 1000)))
+            return allowed, retry_after
+        except Exception as exc:
+            logger.warning(f"Redis rate limiter unavailable, falling back to in-memory: {exc}")
+            return self.fallback.allow(key)
+
+    async def aclose(self):
+        await self._redis.aclose()

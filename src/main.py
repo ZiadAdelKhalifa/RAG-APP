@@ -1,10 +1,11 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 import httpx
+import inspect
 import logging
 from routes import base, data, nlp
 from helpers.config import get_settings
-from helpers.security import SlidingWindowRateLimiter, verify_api_key
+from helpers.security import RedisSlidingWindowRateLimiter, SlidingWindowRateLimiter, verify_api_key
 from stores.llm.LLMProviderFactory import LLMProviderFactory
 from stores.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 from stores.llm.templates.template_parser import TemplateParser
@@ -43,7 +44,8 @@ async def security_middleware(request: Request, call_next):
                 app.rate_limiter = limiter
             forwarded = request.headers.get("X-Forwarded-For", "")
             client_id = api_key or (forwarded.split(",")[0].strip() if forwarded else None) or (request.client.host if request.client else "unknown")
-            allowed, retry_after = limiter.allow(client_id)
+            res = limiter.allow(client_id)
+            allowed, retry_after = await res if inspect.isawaitable(res) else res
             if not allowed:
                 record_guardrail_event("rate_limited")
                 return JSONResponse(
@@ -67,10 +69,19 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 async def startup_span():
     settings = get_settings()
     app.security_settings = settings
-    app.rate_limiter = SlidingWindowRateLimiter(
-        max_requests=settings.RATE_LIMIT_REQUESTS_PER_MINUTE,
-        window_seconds=60,
-    )
+    if settings.REDIS_URL:
+        app.rate_limiter = RedisSlidingWindowRateLimiter(
+            redis_url=settings.REDIS_URL,
+            max_requests=settings.RATE_LIMIT_REQUESTS_PER_MINUTE,
+            window_seconds=60,
+        )
+        logger.info("Rate limiter using Redis backend")
+    else:
+        app.rate_limiter = SlidingWindowRateLimiter(
+            max_requests=settings.RATE_LIMIT_REQUESTS_PER_MINUTE,
+            window_seconds=60,
+        )
+        logger.info("Rate limiter using in-memory backend (set REDIS_URL for distributed mode)")
 
     postgres_conn = f"postgresql+asyncpg://{settings.POSTGRES_USERNAME}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_MAIN_DATABASE}"
 
@@ -111,6 +122,7 @@ async def startup_span():
 
 async def shutdown_span():
     for resource_name, method_name in (
+        ("rate_limiter", "aclose"),
         ("rerank_client", "aclose"),
         ("generation_client", "close"),
         ("embedding_client", "close"),

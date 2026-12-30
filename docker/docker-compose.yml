@@ -15,6 +15,8 @@ services:
     depends_on:
       pgvector:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     env_file:
       - ./env/.env.app
 
@@ -135,7 +137,24 @@ services:
       - backend
     restart: always
 
- 
+  # Redis (Distributed Rate Limiting)
+  redis:
+    image: redis:8.0.3-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    env_file:
+      - ./env/.env.redis
+    networks:
+      - backend
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping"]
+      timeout: 10s
+      retries: 5
+    command: ["sh", "-c", "redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
 
 networks:
   backend:
@@ -147,4 +166,5 @@ volumes:
   qdrant_data:
   prometheus_data:
   grafana_data:
+  redis_data:
   

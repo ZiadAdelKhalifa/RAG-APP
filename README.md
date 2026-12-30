@@ -1,8 +1,8 @@
-# RAG-APP (`feat/hybrid-search-eval` / `main`)
+# RAG-APP (`feat/security-guardrails`)
 
-Production-oriented Arabic & English **Retrieval-Augmented Generation (RAG)** API built with **FastAPI**, **PostgreSQL + pgvector**, **native Hybrid Search (Weighted RRF + Arabic/Simple GIN FTS)**, **Cross-Encoder Reranking**, **Async Concurrency + Retries**, **Langfuse Cloud Observability**, **Prometheus + Grafana**, **GitHub Actions CI**, and a **921-question TyDi QA Arabic + Ragas** evaluation suite.
+Production-oriented Arabic & English **Retrieval-Augmented Generation (RAG)** API built with **FastAPI**, **PostgreSQL + pgvector**, **native Hybrid Search (Weighted RRF + Arabic/Simple GIN FTS)**, **Cross-Encoder Reranking**, **Async Concurrency + Retries**, **Langfuse Cloud Observability**, **Security Guardrails + Redis Distributed Rate Limiting**, **Prometheus + Grafana**, **GitHub Actions CI**, and a **921-question TyDi QA Arabic + Ragas** evaluation suite.
 
-> Simplified Arabic engineering report (PDF, 7 pages): [`docs/feat-hybrid-search-eval-report.pdf`](docs/feat-hybrid-search-eval-report.pdf)
+> Simplified Arabic engineering report (PDF, 9 pages — Pages 1–7 performance + Langfuse, Pages 8–9 standalone security appendix): [`docs/feat-hybrid-search-eval-report.pdf`](docs/feat-hybrid-search-eval-report.pdf)
 
 ---
 
@@ -93,11 +93,44 @@ Observability: Langfuse Cloud (langfuse==4.18.0) -> rag-answer -> rag-search -> 
 
 ---
 
+## Security Guardrails & Distributed Rate Limiting (`feat/security-guardrails`)
+
+Every request to `/api/v1/data/*` and `/api/v1/nlp/*` passes through deterministic security checks (zero extra request parameters required):
+
+| Layer | Behavior | Metric Event (`guardrail_events_total`) |
+| --- | --- | --- |
+| API Key Auth (`X-API-Key`) | Constant-time `hmac.compare_digest` check against self-generated `APP_API_KEY` (opt-in; disabled if empty in `.env.app`) | `auth_failed` (`HTTP 401`) |
+| Rate Limiter (Redis + fallback) | Atomic Lua sliding window on `redis:8.0.3-alpine` (`REDIS_URL`), SHA-256 hashed keys, automatic in-memory fallback if Redis is down | `rate_limited` (`HTTP 429` + `Retry-After`) |
+| Direct Prompt Injection | Blocks AR + EN attacks (normalized for diacritics/hamza/whitespace) **before** DB retrieval or LLM calls | `prompt_injection` |
+| Confidence Gate | When `rerank=true`, skips the LLM if top calibrated rerank score `< RERANK_MIN_SCORE` (`0.15`) | `low_confidence` |
+| Indirect Injection & Chunk PII | Drops poisoned retrieved chunks and masks sensitive data in retrieved context | `indirect_injection`, `pii_redacted` |
+| PII & Secret Redaction | Masks secrets → emails → 14-digit Egyptian national IDs → payment cards → phones (preserves years, percentages, gene names like `BRCA1`) | `pii_redacted` |
+| Output Leak Guard | Blocks answers echoing `>= 32` normalized characters of the system prompt | `output_leak` |
+
+Environment variables (`docker/env/.env.example.app` + `docker/env/.env.example.redis`):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SECURITY_GUARDRAILS_ENABLED` | `true` | Enable injection, PII, confidence gate, and leak checks |
+| `APP_API_KEY` | *(empty)* | Self-generated random key (`python -c "import secrets; print(secrets.token_urlsafe(32))"`) |
+| `RATE_LIMIT_ENABLED` | `true` | Enable per-key / per-IP sliding-window rate limiting |
+| `RATE_LIMIT_REQUESTS_PER_MINUTE` | `60` | Max requests per 60-second window |
+| `REDIS_URL` | *(empty)* | `redis://:<password>@redis:6379/0` — enables distributed Redis rate limiter |
+| `RERANK_MIN_SCORE` | `0.15` | Minimum calibrated rerank score required to invoke the LLM |
+
+Live verification:
+- **43 unit & red-team tests** (14 hybrid/async/retry + 29 security incl. Redis Lua & fallback tests).
+- **Live Docker checks**: blocked injection (`< 75 ms`, zero DB/LLM call), off-topic query skipped LLM (`0.001 < 0.150`), PII query redacted 2 items, normal query answered `تبليسي`.
+- Live smoke test CLI: `python eval/security_smoke.py --base-url http://localhost --project-id 777 --api-key YOUR_APP_API_KEY`
+
+---
+
 ## Quick Start (Docker Compose)
 
 1. Copy the env templates under `docker/env/` and fill in your credentials/API keys:
    - `docker/env/.env.example.app` → `docker/env/.env.app`
    - `docker/env/.env.example.postgres` → `docker/env/.env.postgres`
+   - `docker/env/.env.example.redis` → `docker/env/.env.redis` (set `REDIS_PASSWORD` and matching `REDIS_URL` in `.env.app`)
    - `docker/env/.env.example.grafana` → `docker/env/.env.grafana`
    - `docker/env/.env.example.postgres-exporter` → `docker/env/.env.postgres-exporter`
    - *(Optional)* Set `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL` in `docker/env/.env.app` to enable Langfuse Cloud tracing (safely disabled if omitted).
@@ -109,7 +142,7 @@ Observability: Langfuse Cloud (langfuse==4.18.0) -> rag-answer -> rag-search -> 
 3. Service URLs:
    - FastAPI / Swagger: `http://localhost:8000` (`/docs`) | Nginx: `http://localhost` (`/api/v1/`)
    - Prometheus: `http://localhost:9090` | Grafana: `http://localhost:3000`
-   - Qdrant: `http://localhost:6333` | PostgreSQL: `localhost:5400`
+   - Redis: `localhost:6379` | Qdrant: `http://localhost:6333` | PostgreSQL: `localhost:5400`
 
 ---
 
@@ -150,6 +183,7 @@ Other endpoints:
 
 | Branch | Stack | `.env.example` Files | Run Command |
 | --- | --- | --- | --- |
+| `feat/security-guardrails` | Everything in `main` + Prompt Injection/PII Guardrails, API Key Auth, Confidence Gate, Leak Guard, Prometheus Security Counters, Redis Rate Limiter | `docker/env/.env.example.{app,postgres,redis,grafana,postgres-exporter}` | `docker compose -f docker/docker-compose.yml up -d --build` |
 | `main` / `feat/hybrid-search-eval` | FastAPI + PGVector Hybrid + Rerank + Async + Langfuse + Prometheus/Grafana + CI | `docker/env/.env.example.{app,postgres,grafana,postgres-exporter}` | `docker compose -f docker/docker-compose.yml up -d --build` |
 | `deploying-level` | FastAPI + PGVector + Nginx + Prometheus/Grafana | `docker/env/.env.example.{app,postgres,grafana,postgres-exporter}` | `docker compose -f docker/docker-compose.yml up -d --build` |
 | `celery-app` | FastAPI + PGVector + Celery + RabbitMQ + Redis + Flower | `docker/env/.env.example.{app,grafana,postgres,postgres-exporter,rabbitmq,redis}` | `docker compose -f docker/docker-compose.yml up -d --build` |
@@ -163,7 +197,7 @@ Other endpoints:
 ## Running Tests & Evaluation
 
 ```bash
-# Lint & 14 unit tests (matches GitHub Actions CI)
+# Lint & 43 unit/security tests (matches GitHub Actions CI)
 pip install -r src/requirements.txt pytest ruff
 ruff check --select E9,F63,F7,F82 src eval tests
 pytest -q tests/

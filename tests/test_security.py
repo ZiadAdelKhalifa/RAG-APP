@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 from controllers.NLPController import NLPController
 from helpers.config import Settings
 from helpers.security import (
+    RedisSlidingWindowRateLimiter,
     SlidingWindowRateLimiter,
     detect_prompt_injection,
     detect_system_prompt_leak,
@@ -244,5 +245,42 @@ def test_output_leak_guard_confidence_gate_and_metrics():
         ans, _, _ = await ctrl.answer_rag_question(proj, "ما عاصمة جورجيا؟")
         assert "حجب الإجابة" in ans
         assert GUARDRAIL_EVENTS.labels(event="output_leak")._value.get() == before_leak + 1
+
+    asyncio.run(_run())
+
+
+def test_redis_rate_limiter_uses_lua_and_hashes_keys():
+    async def _run():
+        mock_redis = MagicMock()
+        mock_redis.eval = AsyncMock(side_effect=[[1, 0], [0, 4200]])
+        mock_redis.aclose = AsyncMock()
+        limiter = RedisSlidingWindowRateLimiter(
+            max_requests=1,
+            window_seconds=60,
+            redis_client=mock_redis,
+        )
+        raw_secret = "sk-app-very-secret-key"
+        assert await limiter.allow(raw_secret, now_ms=100000) == (True, 0)
+        assert await limiter.allow(raw_secret, now_ms=101000) == (False, 5)
+        called_key = mock_redis.eval.call_args.args[2]
+        assert called_key.startswith("rag:rl:") and raw_secret not in called_key
+        await limiter.aclose()
+        mock_redis.aclose.assert_awaited_once()
+
+    asyncio.run(_run())
+
+
+def test_redis_rate_limiter_falls_back_on_error():
+    async def _run():
+        mock_redis = MagicMock()
+        mock_redis.eval = AsyncMock(side_effect=ConnectionError("redis down"))
+        limiter = RedisSlidingWindowRateLimiter(
+            max_requests=1,
+            window_seconds=60,
+            redis_client=mock_redis,
+        )
+        assert await limiter.allow("client-a") == (True, 0)
+        allowed, retry_after = await limiter.allow("client-a")
+        assert allowed is False and retry_after >= 1
 
     asyncio.run(_run())

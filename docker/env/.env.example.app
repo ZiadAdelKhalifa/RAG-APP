@@ -56,6 +56,8 @@ SECURITY_GUARDRAILS_ENABLED=true
 APP_API_KEY=
 RATE_LIMIT_ENABLED=true
 RATE_LIMIT_REQUESTS_PER_MINUTE=60
+# Optional: set redis://:YOUR_REDIS_PASSWORD@redis:6379/0 for distributed multi-worker rate limiting
+REDIS_URL=
 
 #############################
 # Models
