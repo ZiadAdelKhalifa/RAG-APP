@@ -1,64 +1,34 @@
-# mini-rag
+﻿# RAG-APP — `celery-app`
 
-This is a minimal implementation of the RAG model for question answering.
+Asynchronous background processing branch adding **Celery**, **RabbitMQ**, **Redis**, **Flower**, task idempotency (`IdempotencyManager`), and scheduled cleanup (`celery-beat`) on top of **FastAPI + PostgreSQL + pgvector**.
 
-## Requirements
+> **Latest search/eval branch:** switch to `main` or `feat/hybrid-search-eval` for Hybrid Search (RRF + Arabic FTS), Reranking, Async concurrency, Langfuse Cloud tracing, and Ragas evaluation.
 
-- Python 3.10
+## Setup & Run
 
-#### Install Python using MiniConda
+1. Copy all environment templates under `docker/env/` (never commit real `.env` files):
+   - `.env.example.app` → `.env.app`
+   - `.env.example.postgres` → `.env.postgres`
+   - `.env.example.grafana` → `.env.grafana`
+   - `.env.example.postgres-exporter` → `.env.postgres-exporter`
+   - `.env.example.rabbitmq` → `.env.rabbitmq`
+   - `.env.example.redis` → `.env.redis`
+2. Start the full stack:
+   ```bash
+   docker compose -f docker/docker-compose.yml up -d --build
+   ```
+3. Service URLs:
+   - FastAPI: `http://localhost:8000` | Nginx: `http://localhost`
+   - Flower (Celery monitor): `http://localhost:5555` | RabbitMQ UI: `http://localhost:15672`
+   - Prometheus: `http://localhost:9090` | Grafana: `http://localhost:3000`
 
-1) Download and install MiniConda from [here](https://docs.anaconda.com/free/miniconda/#quick-command-line-install)
-2) Create a new environment using the following command:
-```bash
-$ conda create -n mini-rag python=3.10
-```
-3) Activate the environment:
-```bash
-$ conda activate mini-rag
-```
+## Retrieval & Workflow Modes on This Branch
 
-### (Optional) Setup you command line interface for better readability
-
-```bash
-export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
-```
-=======
-```
-
-## Installation
-
-### Install the required packages
-
-```bash
-$ pip install -r src/requirements.txt
-```
-
-### Setup the environment variables
-
-```bash
-$ cp .env.example .env
-```
-
-### Run Alembic Migration
-
-```bash
-$ alembic upgrade head
-```
-
-Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
-
-
-## Run the FastAPI server (Development Mode)
-
-```bash
-$ cd src
-$ uvicorn main:app --reload --host 0.0.0.0 --port 5000
-```
-
-## Qdrant with Celery
-
-When FastAPI and Celery both use Qdrant, configure `QDRANT_URL` to point to a
-Qdrant server rather than using the local `VECTOR_DB_PATH`. Use
-`http://localhost:6333` when running services from your host, or
-`http://qdrant:6333` from Docker Compose.
+- **Background processing chain (`process_and_push_workflow`):** chunks and indexes uploaded files asynchronously via RabbitMQ/Celery workers.
+- **Vector search only (`PGVECTOR`):**
+  - `POST http://localhost/api/v1/nlp/index/search/{project_id}`
+  - `POST http://localhost/api/v1/nlp/index/answer/{project_id}`
+  ```json
+  { "text": "your question", "limit": 5 }
+  ```
+- Hybrid search and reranking are **not** available on this branch — use `main` / `feat/hybrid-search-eval`.
