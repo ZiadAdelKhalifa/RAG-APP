@@ -1,56 +1,35 @@
-# mini-rag
+﻿# RAG-APP — `saving-embeddings-using-PGvector`
 
-This is a minimal implementation of the RAG model for question answering.
+FastAPI RAG pipeline storing both metadata/chunks and **vector embeddings** inside **PostgreSQL + pgvector** (HNSW index), with optional fallback to local Qdrant.
 
-## Requirements
+> **Latest production branch:** switch to `main` or `feat/hybrid-search-eval` for Hybrid Search (RRF + Arabic FTS), Reranking, Async concurrency, Langfuse Cloud tracing, and Ragas evaluation.
 
-- Python 3.10
+## Setup & Run
 
-#### Install Python using MiniConda
+1. Copy environment templates (never commit real `.env` files):
+   - `docker/.env.example` → `docker/.env`
+   - `src/.env.example` → `src/.env` (fill in your API key and matching Postgres password)
+2. Start PostgreSQL (`pgvector`) container:
+   ```bash
+   docker compose -f docker/docker-compose.yml up -d pgvector
+   ```
+3. Run Alembic migrations:
+   ```bash
+   cd src/models/db_schemes/minirag
+   alembic upgrade head
+   ```
+4. Start the API:
+   ```bash
+   cd src
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
 
-1) Download and install MiniConda from [here](https://docs.anaconda.com/free/miniconda/#quick-command-line-install)
-2) Create a new environment using the following command:
-```bash
-$ conda create -n mini-rag python=3.10
-```
-3) Activate the environment:
-```bash
-$ conda activate mini-rag
-```
+## Retrieval Modes on This Branch
 
-### (Optional) Setup you command line interface for better readability
-
-```bash
-export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
-```
-=======
-```
-
-## Installation
-
-### Install the required packages
-
-```bash
-$ pip install -r requirements.txt
-```
-
-### Setup the environment variables
-
-```bash
-$ cp .env.example .env
-```
-
-### Run Alembic Migration
-
-```bash
-$ alembic upgrade head
-```
-
-Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
-
-
-## Run the FastAPI server (Development Mode)
-
-```bash
-$ uvicorn main:app --reload --host 0.0.0.0 --port 5000
-```
+- **Vector search only (`PGVECTOR` or `QDRANT` via `VECTOR_DB_BACKEND`):**
+  - `POST http://localhost:8000/api/v1/nlp/index/search/{project_id}`
+  - `POST http://localhost:8000/api/v1/nlp/index/answer/{project_id}`
+  ```json
+  { "text": "your question", "limit": 5 }
+  ```
+- Hybrid search and reranking are **not** available on this branch — use `main` / `feat/hybrid-search-eval`.
