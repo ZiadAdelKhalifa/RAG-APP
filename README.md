@@ -1,56 +1,31 @@
-# mini-rag
+﻿# RAG-APP — `deploying-level`
 
-This is a minimal implementation of the RAG model for question answering.
+Production deployment stack with **8 Docker services**: **FastAPI**, **Nginx**, **PostgreSQL + pgvector**, **Qdrant**, **Prometheus**, **Grafana**, **node-exporter**, and **postgres-exporter**, plus automatic Alembic migrations on startup.
 
-## Requirements
+> **Latest branch:** switch to `main` or `feat/hybrid-search-eval` for Hybrid Search (RRF + Arabic FTS), Reranking, Async concurrency, Langfuse Cloud tracing, and Ragas evaluation.
 
-- Python 3.10
+## Setup & Run
 
-#### Install Python using MiniConda
+1. Copy all environment templates under `docker/env/` (never commit real `.env` files):
+   - `.env.example.app` → `.env.app`
+   - `.env.example.postgres` → `.env.postgres`
+   - `.env.example.grafana` → `.env.grafana`
+   - `.env.example.postgres-exporter` → `.env.postgres-exporter`
+2. Start all services:
+   ```bash
+   docker compose -f docker/docker-compose.yml up -d --build
+   ```
+3. Service URLs:
+   - FastAPI: `http://localhost:8000` | Nginx: `http://localhost`
+   - Prometheus: `http://localhost:9090` | Grafana: `http://localhost:3000`
+   - Qdrant: `http://localhost:6333` | PostgreSQL: `localhost:5400`
 
-1) Download and install MiniConda from [here](https://docs.anaconda.com/free/miniconda/#quick-command-line-install)
-2) Create a new environment using the following command:
-```bash
-$ conda create -n mini-rag python=3.10
-```
-3) Activate the environment:
-```bash
-$ conda activate mini-rag
-```
+## Retrieval Modes on This Branch
 
-### (Optional) Setup you command line interface for better readability
-
-```bash
-export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
-```
-=======
-```
-
-## Installation
-
-### Install the required packages
-
-```bash
-$ pip install -r requirements.txt
-```
-
-### Setup the environment variables
-
-```bash
-$ cp .env.example .env
-```
-
-### Run Alembic Migration
-
-```bash
-$ alembic upgrade head
-```
-
-Set your environment variables in the `.env` file. Like `OPENAI_API_KEY` value.
-
-
-## Run the FastAPI server (Development Mode)
-
-```bash
-$ uvicorn main:app --reload --host 0.0.0.0 --port 5000
-```
+- **Vector search only (`PGVECTOR` or `QDRANT`):**
+  - `POST http://localhost/api/v1/nlp/index/search/{project_id}`
+  - `POST http://localhost/api/v1/nlp/index/answer/{project_id}`
+  ```json
+  { "text": "your question", "limit": 5 }
+  ```
+- Hybrid search and reranking are **not** available on this branch — use `main` / `feat/hybrid-search-eval`.
