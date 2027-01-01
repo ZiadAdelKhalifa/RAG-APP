@@ -42,8 +42,9 @@ async def security_middleware(request: Request, call_next):
                     window_seconds=60,
                 )
                 app.rate_limiter = limiter
-            forwarded = request.headers.get("X-Forwarded-For", "")
-            client_id = api_key or (forwarded.split(",")[0].strip() if forwarded else None) or (request.client.host if request.client else "unknown")
+            # Trust X-Real-IP (set by Nginx from $remote_addr), never spoofable X-Forwarded-For
+            real_ip = (request.headers.get("X-Real-IP") or "").strip()
+            client_id = api_key or real_ip or (request.client.host if request.client else "unknown")
             res = limiter.allow(client_id)
             allowed, retry_after = await res if inspect.isawaitable(res) else res
             if not allowed:

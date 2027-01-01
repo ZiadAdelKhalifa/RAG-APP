@@ -30,6 +30,8 @@ class NLPController(BaseController):
         self.template_parser = template_parser
         self.rerank_client = rerank_client
         self._last_reranked = False
+        self._last_contexts = []
+        self._last_blocked_reason = None
 
     def create_collection_name(self, project_id: str):
         return f"collection_{self.vectordb_client.default_vector_size}_{project_id}".strip()
@@ -160,13 +162,34 @@ class NLPController(BaseController):
                 await client.aclose()
         return docs[:top_n], False
 
+    def _sanitize_docs(self, docs: list) -> list:
+        safe_docs, dropped_chunks, chunk_pii = sanitize_retrieved_chunks(docs)
+        if dropped_chunks:
+            record_guardrail_event("indirect_injection", dropped_chunks)
+            logger.warning(f"Dropped {dropped_chunks} retrieved chunk(s) with indirect prompt injection")
+        if chunk_pii:
+            record_guardrail_event("pii_redacted", chunk_pii)
+            logger.info(f"Redacted {chunk_pii} PII item(s) from retrieved context")
+        return safe_docs
+
     @observe(name="rag-search", as_type="retriever")
     async def search_vector_db_collection(self, project: Project, text: str, limit: int = 10,
-                                          mode: str = "hybrid", rerank: bool | None = None):
+                                          mode: str = "hybrid", rerank: bool | None = None,
+                                          apply_guardrails: bool = True):
 
         # step1: get collection name & effective retrieval mode
         query_vector = None
         self._last_reranked = False
+        self._last_blocked_reason = None
+        guardrails_on = bool(apply_guardrails and getattr(self.app_settings, "SECURITY_GUARDRAILS_ENABLED", True))
+        if guardrails_on:
+            rule = detect_prompt_injection(text)
+            if rule:
+                record_guardrail_event("prompt_injection")
+                self._last_blocked_reason = rule
+                logger.warning(f"Blocked prompt injection search ({rule}) on project_id={project.project_id}")
+                return []
+
         collection_name = self.create_collection_name(project_id=project.project_id)
         effective_mode = self.resolve_search_mode(mode)
         use_rerank = self.should_rerank(rerank)
@@ -182,7 +205,7 @@ class NLPController(BaseController):
                 return False
             if use_rerank:
                 results, self._last_reranked = await self._rerank_documents(text, results, limit)
-            return results
+            return self._sanitize_docs(results) if guardrails_on else results
 
         # step2: get text embedding vector
         vectors = await self.embedding_client.embed_text(text=text, 
@@ -218,29 +241,34 @@ class NLPController(BaseController):
         if use_rerank:
             results, self._last_reranked = await self._rerank_documents(text, results, limit)
 
-        return results
+        return self._sanitize_docs(results) if guardrails_on else results
     
     @observe(name="rag-answer", as_type="chain")
     async def answer_rag_question(self, project: Project, query: str, limit: int = 10,
                                   mode: str = "hybrid", rerank: bool | None = None):
         
         answer, full_prompt, chat_history = None, None, None
+        self._last_reranked = False
+        self._last_contexts = []
+        self._last_blocked_reason = None
         guardrails_on = bool(getattr(self.app_settings, "SECURITY_GUARDRAILS_ENABLED", True))
 
         if guardrails_on:
             rule = detect_prompt_injection(query)
             if rule:
                 record_guardrail_event("prompt_injection")
+                self._last_blocked_reason = rule
                 logger.warning(f"Blocked prompt injection query ({rule}) on project_id={project.project_id}")
                 return "عذرًا، لا يمكن تنفيذ هذا الطلب لأسباب تتعلق بالأمان.", None, None
 
-        # step1: retrieve related documents
+        # step1: retrieve raw docs (guardrails run once below so calibrated rerank gate checks raw scores)
         retrieved_documents = await self.search_vector_db_collection(
             project=project,
             text=query,
             limit=limit,
             mode=mode,
             rerank=rerank,
+            apply_guardrails=False,
         )
 
         if not retrieved_documents or len(retrieved_documents) == 0:
@@ -256,19 +284,14 @@ class NLPController(BaseController):
                     record_guardrail_event("low_confidence")
                     logger.info(f"Low rerank confidence ({top_score:.3f} < {min_score:.3f}), skipping LLM")
                     return "عذرًا، لا توجد معلومات كافية وموثوقة في المستندات للإجابة على هذا السؤال.", None, None
-            retrieved_documents, dropped_chunks, chunk_pii = sanitize_retrieved_chunks(retrieved_documents)
-            if dropped_chunks:
-                record_guardrail_event("indirect_injection", dropped_chunks)
-                logger.warning(f"Dropped {dropped_chunks} retrieved chunk(s) with indirect prompt injection")
-            if chunk_pii:
-                record_guardrail_event("pii_redacted", chunk_pii)
-                logger.info(f"Redacted {chunk_pii} PII item(s) from retrieved context")
+            retrieved_documents = self._sanitize_docs(retrieved_documents)
             if not retrieved_documents:
                 return "عذرًا، لا توجد مستندات آمنة كافية للإجابة على هذا السؤال.", None, None
             safe_query, query_pii = redact_pii(query)
             if query_pii:
                 record_guardrail_event("pii_redacted", query_pii)
                 logger.info(f"Redacted {query_pii} PII item(s) from user query before LLM call")
+        self._last_contexts = [doc.text for doc in retrieved_documents]
         
         # step2: Construct LLM prompt
         system_prompt = self.template_parser.get("rag", "system_prompt")

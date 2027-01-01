@@ -20,9 +20,10 @@ class PrometheusMiddleware(BaseHTTPMiddleware):
         # Process the request
         response = await call_next(request)
 
-        # Record metrics after request is processed
+        # Record metrics using route template to avoid unbounded path cardinality
         duration = time.time() - start_time
-        endpoint = request.url.path
+        route = request.scope.get("route")
+        endpoint = getattr(route, "path", None) or "unmatched"
 
         REQUEST_LATENCY.labels(method=request.method, endpoint=endpoint).observe(duration)
         REQUEST_COUNT.labels(method=request.method, endpoint=endpoint, status=response.status_code).inc()
@@ -36,6 +37,6 @@ def setup_metrics(app: FastAPI):
     # Add Prometheus middleware
     app.add_middleware(PrometheusMiddleware)
 
-    @app.get("/TrhBVe_m5gg2002_E5VVqS", include_in_schema=False)
+    @app.get("/metrics", include_in_schema=False)
     def metrics():
         return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)

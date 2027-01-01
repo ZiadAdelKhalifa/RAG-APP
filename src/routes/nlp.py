@@ -152,6 +152,17 @@ async def search_index(request: Request, project_id: int, search_request: Search
         rerank=search_request.rerank,
     )
 
+    if nlp_controller._last_blocked_reason:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={
+                "signal": "prompt_injection_blocked",
+                "mode": nlp_controller.resolve_search_mode(search_request.mode),
+                "reranked": False,
+                "results": [],
+            },
+        )
+
     if not results:
         return JSONResponse(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -164,7 +175,7 @@ async def search_index(request: Request, project_id: int, search_request: Search
         content={
             "signal": ResponseSignal.VECTORDB_SEARCH_SUCCESS.value,
             "mode": nlp_controller.resolve_search_mode(search_request.mode),
-            "reranked": nlp_controller.should_rerank(search_request.rerank),
+            "reranked": bool(nlp_controller._last_reranked),
             "results": [ result.dict()  for result in results ]
         }
     )
@@ -188,7 +199,7 @@ async def answer_rag(request: Request, project_id: int, search_request: SearchRe
         rerank_client=getattr(request.app, "rerank_client", None),
     )
 
-    answer, full_prompt, chat_history = await nlp_controller.answer_rag_question(
+    answer, _full_prompt, _chat_history = await nlp_controller.answer_rag_question(
         project=project,
         query=search_request.text,
         limit=search_request.limit,
@@ -208,9 +219,8 @@ async def answer_rag(request: Request, project_id: int, search_request: SearchRe
         content={
             "signal": ResponseSignal.RAG_ANSWER_SUCCESS.value,
             "mode": nlp_controller.resolve_search_mode(search_request.mode),
-            "reranked": nlp_controller.should_rerank(search_request.rerank),
+            "reranked": bool(nlp_controller._last_reranked),
             "answer": answer,
-            "full_prompt": full_prompt,
-            "chat_history": chat_history
+            "contexts": list(nlp_controller._last_contexts),
         }
     )
