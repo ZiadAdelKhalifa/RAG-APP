@@ -65,29 +65,34 @@ def test_factory_forwards_hybrid_settings():
 
 
 def test_controller_routing_and_qdrant_fallback():
+    from models.db_schemes import RetrievedDocument
+
     async def _run():
         with patch("controllers.BaseController.get_settings", return_value=_dummy_settings()):
+            kw_doc = RetrievedDocument(text="kw", score=1.0)
+            hyb_doc = RetrievedDocument(text="hyb", score=1.0)
+            vec_doc = RetrievedDocument(text="vec", score=1.0)
             emb = MagicMock()
             emb.embed_text = AsyncMock(return_value=[[0.1, 0.2]])
             pg = MagicMock(default_vector_size=1536)
-            pg.search_by_keyword = AsyncMock(return_value=["kw"])
-            pg.hybrid_search = AsyncMock(return_value=["hyb"])
-            pg.search_by_vector = AsyncMock(return_value=["vec"])
+            pg.search_by_keyword = AsyncMock(return_value=[kw_doc])
+            pg.hybrid_search = AsyncMock(return_value=[hyb_doc])
+            pg.search_by_vector = AsyncMock(return_value=[vec_doc])
             ctrl = NLPController(pg, MagicMock(), emb, MagicMock())
             proj = MagicMock(project_id=777)
 
-            assert await ctrl.search_vector_db_collection(proj, "q", limit=3, mode="keyword") == ["kw"]
+            assert await ctrl.search_vector_db_collection(proj, "q", limit=3, mode="keyword") == [kw_doc]
             emb.embed_text.assert_not_called()
-            assert await ctrl.search_vector_db_collection(proj, "q", limit=3, mode="hybrid") == ["hyb"]
-            assert await ctrl.search_vector_db_collection(proj, "q", limit=3, mode="vector") == ["vec"]
+            assert await ctrl.search_vector_db_collection(proj, "q", limit=3, mode="hybrid") == [hyb_doc]
+            assert await ctrl.search_vector_db_collection(proj, "q", limit=3, mode="vector") == [vec_doc]
 
             qd = MagicMock(spec=["default_vector_size", "search_by_vector"])
             qd.default_vector_size = 1536
-            qd.search_by_vector = AsyncMock(return_value=["vec"])
+            qd.search_by_vector = AsyncMock(return_value=[vec_doc])
             ctrl_qd = NLPController(qd, MagicMock(), emb, MagicMock())
             assert ctrl_qd.resolve_search_mode("hybrid") == "vector"
             assert ctrl_qd.resolve_search_mode("keyword") == "vector"
-            assert await ctrl_qd.search_vector_db_collection(proj, "q", limit=3, mode="hybrid") == ["vec"]
+            assert await ctrl_qd.search_vector_db_collection(proj, "q", limit=3, mode="hybrid") == [vec_doc]
 
     asyncio.run(_run())
 
@@ -155,7 +160,7 @@ def test_reranker_reorders_and_falls_back_on_error():
         retry_client.post = AsyncMock(side_effect=[httpx.Response(429, request=req), ok_resp])
         with patch("controllers.BaseController.get_settings", return_value=settings):
             ctrl_retry = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=retry_client)
-        with patch("controllers.NLPController.asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
+        with patch("asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
             ranked, ok = await ctrl_retry._rerank_documents("q", docs, top_n=2)
         assert ok is True and retry_client.post.await_count == 2 and mock_sleep.await_count == 1
 
@@ -164,7 +169,7 @@ def test_reranker_reorders_and_falls_back_on_error():
         bad_client.post = AsyncMock(return_value=httpx.Response(400, request=req))
         with patch("controllers.BaseController.get_settings", return_value=settings):
             ctrl_bad = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=bad_client)
-        with patch("controllers.NLPController.asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
+        with patch("asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
             fallback, ok = await ctrl_bad._rerank_documents("q", docs, top_n=1)
         assert ok is False and [d.text for d in fallback] == ["doc0"] and bad_client.post.await_count == 1 and mock_sleep.await_count == 0
 
@@ -173,7 +178,7 @@ def test_reranker_reorders_and_falls_back_on_error():
         to_client.post = AsyncMock(side_effect=httpx.ReadTimeout("timeout"))
         with patch("controllers.BaseController.get_settings", return_value=settings):
             ctrl_to = NLPController(MagicMock(default_vector_size=1536), MagicMock(), MagicMock(), MagicMock(), rerank_client=to_client)
-        with patch("controllers.NLPController.asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
+        with patch("asyncio.sleep", new_callable=AsyncMock) as mock_sleep:
             fallback, ok = await ctrl_to._rerank_documents("q", docs, top_n=1)
         assert ok is False and [d.text for d in fallback] == ["doc0"] and to_client.post.await_count == 3 and mock_sleep.await_count == 2
 
