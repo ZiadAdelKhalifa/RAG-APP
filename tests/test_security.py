@@ -376,7 +376,8 @@ def test_answer_omits_prompt_actual_reranked_and_metrics_template():
         return "تبليسي", "SECRET SYSTEM PROMPT", [{"role": "system", "content": "SECRET"}]
 
     try:
-        with patch("routes.nlp.ProjectModel.create_instance", new_callable=AsyncMock, return_value=fake_pm), \
+        with patch("controllers.BaseController.get_settings", return_value=fake_settings), \
+             patch("routes.nlp.ProjectModel.create_instance", new_callable=AsyncMock, return_value=fake_pm), \
              patch("controllers.NLPController.answer_rag_question", _fake_answer):
             client = TestClient(app_main.app, raise_server_exceptions=False)
             resp = client.post("/api/v1/nlp/index/answer/777", json={"text": "ما عاصمة جورجيا؟", "rerank": True})
