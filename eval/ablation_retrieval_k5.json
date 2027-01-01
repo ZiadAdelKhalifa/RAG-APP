@@ -1,0 +1,4559 @@
+{
+  "meta": {
+    "k": 5,
+    "project_id": 777,
+    "dataset": "eval/tydiqa_ar_golden.json",
+    "split": "test",
+    "seed": 42,
+    "dev_size": 200,
+    "test_size": 150,
+    "n_items": 150,
+    "modes": [
+      "vector",
+      "keyword",
+      "hybrid"
+    ],
+    "rerank_requested": false
+  },
+  "retrieval": {
+    "vector": {
+      "n": 150,
+      "hit_rate_at_1": 0.8067,
+      "hit_rate_at_k": 0.8933,
+      "mrr_at_k": 0.8419,
+      "ndcg_at_k": 0.8549,
+      "avg_latency_ms": 699.2,
+      "p50_latency_ms": 644.0,
+      "p95_latency_ms": 878.3,
+      "reranked_count": 0,
+      "items": [
+        {
+          "id": "arabic--8401239300435411855-0",
+          "question": "ما هي اكبر جائزة في مسابقة الخيول؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 2714.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8691947792507545532-0",
+          "question": "من هو أبو الفتح الشهرستاني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 690.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2185683715404977810-0",
+          "question": "متى ولد المغني جوزيف عطية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 639.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6724220104803686253-0",
+          "question": "ما هو أكبر نوع من النحل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 686.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4040863556571313770-0",
+          "question": "من هما أول ابنين للنبي آدم وزوجته حواء؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 576.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-996550599668666281-0",
+          "question": "متى صدر فيلم العدو على الابواب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 665.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1275601493547471099-1",
+          "question": "متى إنطلقت الثورة التونسية في سيدي بوزيد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 736.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-406676526659084619-0",
+          "question": "أين تقع مملكة بوتان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 641.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2330109395438594506-0",
+          "question": "ما هو السلم الموسيقي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 612.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4821864938194491921-0",
+          "question": "متى توفي محمود شوكت باشا؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 585.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1296369495860725860-0",
+          "question": "متى وقعت معركة ملاذكرد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 612.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5611148105124520197-0",
+          "question": "كم يبلغ عمق غلاف الأرض الصخري؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 690.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8685661517946090274-0",
+          "question": "متى تأسس مهرجان كان السينمائي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 681.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7164079945104438605-0",
+          "question": "ماهى مساحة إيران ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 611.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8613570063341466876-5",
+          "question": "متى اعتنق الشاعر أميري بركة الإسلام؟",
+          "hit": true,
+          "rr": 0.2,
+          "ndcg": 0.3869,
+          "latency_ms": 575.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7364367449064387442-0",
+          "question": "ماذا يتم في عملية التركيب الضوئي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 728.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6183944245589200812-0",
+          "question": "ما هي معاهدة الحظر الشامل للتجارب النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 706.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7017583550475390191-0",
+          "question": "ما هي نظرية التشغيل الذاتي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 779.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5163245349318884512-0",
+          "question": "من هو قس بن ساعدة الإيادي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 755.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8127294854038308543-0",
+          "question": "من هو أول رئيس وزراء للمملكة المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1399.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3167832911245180968-0",
+          "question": "ما هو علم الأنسجة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 611.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3979504769889691156-0",
+          "question": "ما هى أهمية التربة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 656.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8431221592909566557-0",
+          "question": "متى تم إنتاج الفلم العربي (صح النوم)؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 666.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-132034348648506887-0",
+          "question": "ماهو الجنس لغةً ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 553.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2624720660678701963-0",
+          "question": "أين يعيش جاموس الماء؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 602.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3996961957202335703-0",
+          "question": "ما هي متلازمة الأيض؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 581.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3273118238849793404-0",
+          "question": "ما هو الاضطراب الاكتئابي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 702.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7492534137565464067-0",
+          "question": "ما مهنة محمود أحمدي نِجَاد قبل الرئاسة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 587.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6160733197819888983-0",
+          "question": "ما هي اللحمة المتوسطة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 631.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3574936502432050860-0",
+          "question": "ما هو تعريف المؤسسة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 731.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2274890877619250131-0",
+          "question": "إلى ماذا يشير مصطلح الدراسات الدولية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 621.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7881826929571208127-0",
+          "question": "متى تأسست دار نشر المعرفة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 611.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2765129932641108332-0",
+          "question": "ماهو تعداد سكان إربد ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1363.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2598656512142233730-66",
+          "question": "متى نشأة القمة العربية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 610.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1562244920656190488-0",
+          "question": "متى تأسست المحكمة الجنائية الدولية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 564.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4278991065321606448-0",
+          "question": "ما هي حقوق الإنسان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 581.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2020740641154000665-0",
+          "question": "أين عاش المغني ملحم بركات؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 734.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3358420169913421088-0",
+          "question": "من هو مكتشف المرو أو الكوارتز ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 708.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6875795964444085140-0",
+          "question": "أين تقع مدينة الناصرية؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 592.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4297865773894837589-0",
+          "question": "ما هو الميوغلوبين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 654.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1545439937280563733-0",
+          "question": "ماهى الأدوية ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 634.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3265731755737263942-0",
+          "question": "ما هو المفعول به في النحو العربي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 605.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7975451913717595939-1",
+          "question": "متى تمّ إستعمال المولّدات الكهربائية النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 572.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8651348581873232486-0",
+          "question": "ما هي المونتانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 601.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8006274635707334663-0",
+          "question": "ما هو عدد آيات سورة الكهف ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 622.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5546255243501161158-0",
+          "question": "متى وقعت معركة كورسك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 718.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7424874898762083306-0",
+          "question": "متى صدر فيلم لوليتا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 620.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3379813444960106455-0",
+          "question": "ما هي السرطانة المشيمائية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 643.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8701910471029008305-0",
+          "question": "من هم سلاجقة الروم؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 719.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8786054914657968018-0",
+          "question": "ما هو مجمع الكرادلة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 595.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5234576055256338791-0",
+          "question": "في اي قارة تقغ دولة فنزويلا ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 614.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3011937265200514465-0",
+          "question": "كم عدد الولايات في الولايات المتحدة الأمريكية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 571.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5071251645125135974-0",
+          "question": "ما هي الحوزة العلمية؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 614.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5553361182188720793-0",
+          "question": "ما هي الموزة الزرقاء أو العمود الفقري الأوروبي ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 588.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8884849222501725647-1",
+          "question": "في أي عام تأسس جيش جمهورية صرب البوسنة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 663.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4440766466205024379-0",
+          "question": "أين تقع جزيرة إسكيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 672.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4413828555744986276-0",
+          "question": "متى توفي الروائي حنا مينه؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1860.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8630077440851740654-0",
+          "question": "ما هو مشروع مارشال؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 798.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6565837812867020231-1",
+          "question": "متى تأسست وكالة رويترز للانباء ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 565.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2677472451519050021-0",
+          "question": "أين كان الموطن الأصلي للآراميين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 600.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-97342571305491141-0",
+          "question": "ما هو أيزو 3166؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 714.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6102255888827908015-0",
+          "question": "أين تقع قطر ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 689.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6817791155590603033-31",
+          "question": "ماهو عدد مستخدمي خدمة الفيس بوك في الولايات المتحدة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 661.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5650687972502943637-5",
+          "question": "ما هو أقرب نظام نجمي إلى الشّمس؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 737.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3791925074109946099-2",
+          "question": "متى ظهرت أول أشكال الأبجدية السريلية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 607.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6625432266715170080-0",
+          "question": "من هو كاتب رواية أحدب نوتردام؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 684.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1858480381512959397-1",
+          "question": "أين ولد بن ناصر بن شهرة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 669.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7985922157305006758-0",
+          "question": "في أي سنة تأسست مدينة العيون ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 628.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8479541081220830287-0",
+          "question": "ما هو الوَرَم الحَميد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 555.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7058900464557915100-1",
+          "question": "من أول زعيم جبهة النصرة؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 644.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8940459596651157807-0",
+          "question": "من هو الملك فرانكو الأول؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 645.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7024830732636213050-0",
+          "question": "متى وقعت معركة إسوس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 722.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-640696741155627049-0",
+          "question": "ماهو التطفل ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 606.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3548885653561762649-0",
+          "question": "ما مساحة جورجيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 668.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--864882480833388690-0",
+          "question": "أين تقع مدينة سانت بطرسبرغ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 587.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1196617060544779321-8",
+          "question": "كم عدد الرؤساء الأميركيين الذين تخرجوا من جامعة هارفارد؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 587.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-70065460711154598-0",
+          "question": "ماهو المجيء الثاني للمسيح؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 690.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--676840909243772047-9",
+          "question": "أين ولد محمود أحمدي نِجَاد ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 567.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1163881120848594011-1",
+          "question": "أين ولد الصالح أيوب؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 637.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7915954569321970832-0",
+          "question": "من هي شخصية بابا نوال؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1019.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6263746541892290447-0",
+          "question": "ما هي نسبة ملوحة البحر الميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 789.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6152165125300381819-0",
+          "question": "ما هي دلتا النيل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 657.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4403200561245121974-0",
+          "question": "من هو ابن إسحاق؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 632.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8121955877067603023-0",
+          "question": "أين تقع قلعة المرقب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 681.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7512172853835215113-0",
+          "question": "في أي عام إندلعت الحرب الأهلية الليبيرية الثانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 692.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5153534330140678583-0",
+          "question": "ما هو اتحاد الأتراك الشباب؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 601.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7366831395180409353-0",
+          "question": "أين انتشرت اللغات الكنعانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 602.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3642736235251457623-17",
+          "question": "ما نوع نظام الحكم في الفلبين ؟",
+          "hit": true,
+          "rr": 0.25,
+          "ndcg": 0.4307,
+          "latency_ms": 600.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4845788132842761080-0",
+          "question": "ما هو حمض الغاما-أمينوبيوتيريك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 675.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--617152326092493318-0",
+          "question": "كم عدد فصوص الدماغ ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 647.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5103590743963418701-0",
+          "question": "أين تقع مدينة مروي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 621.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8597447549134786816-0",
+          "question": "في أي قارة تقع بروناي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 702.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2020661015210097136-0",
+          "question": "بكم باع يهوذا الإسخريوطي السيد المسيح؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 670.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5827565517503907353-0",
+          "question": "متى ولدت بيونسيه؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 598.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5024666171849999554-1",
+          "question": "كم يبلغ التعداد السكاني للفلبين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 592.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-461048169525081314-0",
+          "question": "من هو نيكولاس مادورو؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 692.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--460578313530701444-0",
+          "question": "متى ولد أرنولد شوارزنيجر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 663.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1196088118562928330-0",
+          "question": "ما هي الدوغمائية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 639.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8758125575301076471-0",
+          "question": "ما هي الشرنقة؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 917.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1716193035420189644-7",
+          "question": "متى تم اختراع معجون الاسنان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 686.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-506602780281686467-0",
+          "question": "أين يقع خليج غينيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 761.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2219687548401781635-0",
+          "question": "كم عدد جزر نيوزيلاندا؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 631.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6972993849568793751-0",
+          "question": "من هم الجرَمنتيون؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 605.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8993153733974851406-2",
+          "question": "كم يبلغ طول بيغ فوت أو ذو القدم الكبيرة؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 779.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2188269166136966848-0",
+          "question": "في أي عام تولى ترامب رئاسة الولايات المتحدة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 576.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1502195367826417800-0",
+          "question": "ما هو العثث؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 628.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5808718163015956392-0",
+          "question": "كم عدد الدول الموقعة على اتفاقية العهد الدولي الخاص بالحقوق الاقتصادية والاجتماعية والثقافية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 701.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5313355087833857241-6",
+          "question": "كم عدد سنوات التعليم الثانوي في ليبيا ؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 674.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2170800240142057633-1",
+          "question": "متى ولد مصطفى فخار بن حميدو بن علال ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 648.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5102658251157055934-0",
+          "question": "متى ولد دونالد جون ترامب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 725.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2560421421032872452-0",
+          "question": "متى تأسست دولة قطر ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 703.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5371072631105970417-0",
+          "question": "من هو موريس بوكاي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 772.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-786173357391417367-91",
+          "question": "متى حكم مارتين رودريجز الأرجنتين ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 628.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2443118400978078664-41",
+          "question": "ما هي العملة الرسمية في الفلبين ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 708.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1734350596040858959-60",
+          "question": "من هو أول قائد للجيش الرابع بانزر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 605.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4866832731675522904-0",
+          "question": "ماهى مساحة إربد الأردنية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 566.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6743662249466666280-0",
+          "question": "أين تقع هضبة التيبت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 633.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8971437454272631832-0",
+          "question": "متى عقد مؤتمر دومبارتون أوكس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 719.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1854043210625337961-0",
+          "question": "أين يقع ساحل أمالفي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 682.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8072494521374366103-0",
+          "question": "في أي عام تولى عبد الفتاح السيسي الحكم في مصر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 660.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--136399552007973646-1",
+          "question": "في أي عام  تأسس نادي مانشستر يونايتد لكرة القدم؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 631.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2788960585069016843-11",
+          "question": "متى انضمت التشيك إلى الاتحاد الأوروبي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 710.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--9197367084417544094-0",
+          "question": "من هو القائد المغولي الذي اجتاح بغداد ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 615.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3994295548756426643-0",
+          "question": "متى أطلقت قناة كرتون نتورك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 612.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1340776991489777570-0",
+          "question": "ما هو المذهب الحنفي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 730.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5051048049450593885-0",
+          "question": "متى ولدت الممثلة هيما ماليني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 612.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2185532442494481974-11",
+          "question": "كم عدد الأسنان في الإنسان ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 588.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2145729308175106154-0",
+          "question": "من هو مؤلف كتاب \"12 قاعدة للحياة\"؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 600.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5631011910356569527-0",
+          "question": "من هو مخترع الديناميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 831.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3413463087579765795-0",
+          "question": "ما هو عدد أيات سورة النحل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 806.6,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7664936190679684042-0",
+          "question": "متى تم افتتاح الجامعة الأردنية في عمّان ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 671.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8838643999917617832-1",
+          "question": "متى ترشحت  الجزائر للدور الثاني في كأس العالم لكرة القدم أول مرة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 643.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--9033144296424223047-0",
+          "question": "متى ولد شارل ديغول؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 623.3,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1388203046684439385-0",
+          "question": "متى تأسست القواة الخاصة التابعة للجيش البريطاني ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 698.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8514099779153734040-0",
+          "question": "ما مساحة  مدينة إربد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 613.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3207337766581791018-0",
+          "question": "ماهى بروتوكولات إنترنت الأشياء ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 647.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4177254238994662620-0",
+          "question": "من هو أورخان غازي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 566.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--428211319515937814-0",
+          "question": "من هو الراغب الأصفهاني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 601.4,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8601890197508211586-0",
+          "question": "ما هو ضفدع الطين؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 585.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6743023773598839318-0",
+          "question": "من أين تبث قناة المستقّلة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 633.5,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1837776439132774542-0",
+          "question": "في أي عام تأسست جامعة ينا الألمانية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 707.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5396835423452575384-0",
+          "question": "ما هي مجموعة بلدربيرغ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 632.7,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3237090331828106848-0",
+          "question": "في أي عام ولد رائد الفضاء  يوري غاغارين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 667.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--675076828981087139-0",
+          "question": "متى تأسست الشبكة الوطنية لإنهاء العنف الأسري؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 733.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8736334119376036432-0",
+          "question": "كيف توفيت المغنية الأمريكية آليا دانا هوتون؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 600.0,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6454237591886024445-0",
+          "question": "في أي عام حصل الانتداب الفرنسي على سوريا ولبنان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1904.8,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4800256141892550832-0",
+          "question": "متى انفصلت الولايات الكونفدرالية الأمريكية عن الولايات المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 586.9,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-142107177219521672-0",
+          "question": "من حرق نفسه و كان شرارة الثورة التونسية في 2010؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 1239.1,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1933472476964001741-0",
+          "question": "متى تاسس جهاز المخابرات الاسرائيلي \"الموساد\"؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 577.2,
+          "effective_mode": "vector",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1833210540973159470-0",
+          "question": "ما هي ثنائية الجنس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 756.9,
+          "effective_mode": "vector",
+          "reranked": false
+        }
+      ]
+    },
+    "keyword": {
+      "n": 150,
+      "hit_rate_at_1": 0.5533,
+      "hit_rate_at_k": 0.78,
+      "mrr_at_k": 0.6403,
+      "ndcg_at_k": 0.6754,
+      "avg_latency_ms": 61.4,
+      "p50_latency_ms": 53.4,
+      "p95_latency_ms": 107.0,
+      "reranked_count": 0,
+      "items": [
+        {
+          "id": "arabic--8401239300435411855-0",
+          "question": "ما هي اكبر جائزة في مسابقة الخيول؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 63.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8691947792507545532-0",
+          "question": "من هو أبو الفتح الشهرستاني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 47.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2185683715404977810-0",
+          "question": "متى ولد المغني جوزيف عطية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 42.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6724220104803686253-0",
+          "question": "ما هو أكبر نوع من النحل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 65.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4040863556571313770-0",
+          "question": "من هما أول ابنين للنبي آدم وزوجته حواء؟",
+          "hit": true,
+          "rr": 0.25,
+          "ndcg": 0.4307,
+          "latency_ms": 69.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-996550599668666281-0",
+          "question": "متى صدر فيلم العدو على الابواب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 53.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1275601493547471099-1",
+          "question": "متى إنطلقت الثورة التونسية في سيدي بوزيد؟",
+          "hit": true,
+          "rr": 0.25,
+          "ndcg": 0.4307,
+          "latency_ms": 44.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-406676526659084619-0",
+          "question": "أين تقع مملكة بوتان؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 56.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2330109395438594506-0",
+          "question": "ما هو السلم الموسيقي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 41.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4821864938194491921-0",
+          "question": "متى توفي محمود شوكت باشا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 51.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1296369495860725860-0",
+          "question": "متى وقعت معركة ملاذكرد؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 40.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5611148105124520197-0",
+          "question": "كم يبلغ عمق غلاف الأرض الصخري؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 66.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8685661517946090274-0",
+          "question": "متى تأسس مهرجان كان السينمائي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 91.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7164079945104438605-0",
+          "question": "ماهى مساحة إيران ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 62.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8613570063341466876-5",
+          "question": "متى اعتنق الشاعر أميري بركة الإسلام؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 59.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7364367449064387442-0",
+          "question": "ماذا يتم في عملية التركيب الضوئي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 62.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6183944245589200812-0",
+          "question": "ما هي معاهدة الحظر الشامل للتجارب النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 47.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7017583550475390191-0",
+          "question": "ما هي نظرية التشغيل الذاتي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 65.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5163245349318884512-0",
+          "question": "من هو قس بن ساعدة الإيادي؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 44.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8127294854038308543-0",
+          "question": "من هو أول رئيس وزراء للمملكة المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 88.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3167832911245180968-0",
+          "question": "ما هو علم الأنسجة؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 46.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3979504769889691156-0",
+          "question": "ما هى أهمية التربة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 76.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8431221592909566557-0",
+          "question": "متى تم إنتاج الفلم العربي (صح النوم)؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 68.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-132034348648506887-0",
+          "question": "ماهو الجنس لغةً ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 52.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2624720660678701963-0",
+          "question": "أين يعيش جاموس الماء؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 59.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3996961957202335703-0",
+          "question": "ما هي متلازمة الأيض؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 60.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3273118238849793404-0",
+          "question": "ما هو الاضطراب الاكتئابي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 44.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7492534137565464067-0",
+          "question": "ما مهنة محمود أحمدي نِجَاد قبل الرئاسة؟",
+          "hit": true,
+          "rr": 0.2,
+          "ndcg": 0.3869,
+          "latency_ms": 77.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6160733197819888983-0",
+          "question": "ما هي اللحمة المتوسطة؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 41.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3574936502432050860-0",
+          "question": "ما هو تعريف المؤسسة؟",
+          "hit": true,
+          "rr": 0.25,
+          "ndcg": 0.4307,
+          "latency_ms": 49.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2274890877619250131-0",
+          "question": "إلى ماذا يشير مصطلح الدراسات الدولية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 77.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7881826929571208127-0",
+          "question": "متى تأسست دار نشر المعرفة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 43.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2765129932641108332-0",
+          "question": "ماهو تعداد سكان إربد ؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 49.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2598656512142233730-66",
+          "question": "متى نشأة القمة العربية ؟",
+          "hit": true,
+          "rr": 0.2,
+          "ndcg": 0.3869,
+          "latency_ms": 50.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1562244920656190488-0",
+          "question": "متى تأسست المحكمة الجنائية الدولية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 65.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4278991065321606448-0",
+          "question": "ما هي حقوق الإنسان؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 33.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2020740641154000665-0",
+          "question": "أين عاش المغني ملحم بركات؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 49.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3358420169913421088-0",
+          "question": "من هو مكتشف المرو أو الكوارتز ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 59.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6875795964444085140-0",
+          "question": "أين تقع مدينة الناصرية؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 77.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4297865773894837589-0",
+          "question": "ما هو الميوغلوبين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 44.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1545439937280563733-0",
+          "question": "ماهى الأدوية ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 31.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3265731755737263942-0",
+          "question": "ما هو المفعول به في النحو العربي؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 47.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7975451913717595939-1",
+          "question": "متى تمّ إستعمال المولّدات الكهربائية النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 52.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8651348581873232486-0",
+          "question": "ما هي المونتانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 50.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8006274635707334663-0",
+          "question": "ما هو عدد آيات سورة الكهف ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 52.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5546255243501161158-0",
+          "question": "متى وقعت معركة كورسك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 51.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7424874898762083306-0",
+          "question": "متى صدر فيلم لوليتا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 59.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3379813444960106455-0",
+          "question": "ما هي السرطانة المشيمائية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 48.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8701910471029008305-0",
+          "question": "من هم سلاجقة الروم؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 37.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8786054914657968018-0",
+          "question": "ما هو مجمع الكرادلة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 54.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5234576055256338791-0",
+          "question": "في اي قارة تقغ دولة فنزويلا ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 64.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3011937265200514465-0",
+          "question": "كم عدد الولايات في الولايات المتحدة الأمريكية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 58.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5071251645125135974-0",
+          "question": "ما هي الحوزة العلمية؟",
+          "hit": true,
+          "rr": 0.2,
+          "ndcg": 0.3869,
+          "latency_ms": 45.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5553361182188720793-0",
+          "question": "ما هي الموزة الزرقاء أو العمود الفقري الأوروبي ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 40.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8884849222501725647-1",
+          "question": "في أي عام تأسس جيش جمهورية صرب البوسنة؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 106.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4440766466205024379-0",
+          "question": "أين تقع جزيرة إسكيا؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 53.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4413828555744986276-0",
+          "question": "متى توفي الروائي حنا مينه؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 37.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8630077440851740654-0",
+          "question": "ما هو مشروع مارشال؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 31.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6565837812867020231-1",
+          "question": "متى تأسست وكالة رويترز للانباء ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 94.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2677472451519050021-0",
+          "question": "أين كان الموطن الأصلي للآراميين؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 105.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-97342571305491141-0",
+          "question": "ما هو أيزو 3166؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 46.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6102255888827908015-0",
+          "question": "أين تقع قطر ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 41.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6817791155590603033-31",
+          "question": "ماهو عدد مستخدمي خدمة الفيس بوك في الولايات المتحدة ؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 89.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5650687972502943637-5",
+          "question": "ما هو أقرب نظام نجمي إلى الشّمس؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 36.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3791925074109946099-2",
+          "question": "متى ظهرت أول أشكال الأبجدية السريلية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 53.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6625432266715170080-0",
+          "question": "من هو كاتب رواية أحدب نوتردام؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 36.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1858480381512959397-1",
+          "question": "أين ولد بن ناصر بن شهرة ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 54.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7985922157305006758-0",
+          "question": "في أي سنة تأسست مدينة العيون ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 73.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8479541081220830287-0",
+          "question": "ما هو الوَرَم الحَميد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 90.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7058900464557915100-1",
+          "question": "من أول زعيم جبهة النصرة؟",
+          "hit": true,
+          "rr": 0.2,
+          "ndcg": 0.3869,
+          "latency_ms": 53.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8940459596651157807-0",
+          "question": "من هو الملك فرانكو الأول؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 56.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7024830732636213050-0",
+          "question": "متى وقعت معركة إسوس؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 50.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-640696741155627049-0",
+          "question": "ماهو التطفل ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 48.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3548885653561762649-0",
+          "question": "ما مساحة جورجيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 53.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--864882480833388690-0",
+          "question": "أين تقع مدينة سانت بطرسبرغ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 68.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1196617060544779321-8",
+          "question": "كم عدد الرؤساء الأميركيين الذين تخرجوا من جامعة هارفارد؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 82.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-70065460711154598-0",
+          "question": "ماهو المجيء الثاني للمسيح؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 60.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--676840909243772047-9",
+          "question": "أين ولد محمود أحمدي نِجَاد ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 105.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1163881120848594011-1",
+          "question": "أين ولد الصالح أيوب؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 42.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7915954569321970832-0",
+          "question": "من هي شخصية بابا نوال؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 39.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6263746541892290447-0",
+          "question": "ما هي نسبة ملوحة البحر الميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 59.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6152165125300381819-0",
+          "question": "ما هي دلتا النيل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 49.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4403200561245121974-0",
+          "question": "من هو ابن إسحاق؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 38.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8121955877067603023-0",
+          "question": "أين تقع قلعة المرقب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 42.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7512172853835215113-0",
+          "question": "في أي عام إندلعت الحرب الأهلية الليبيرية الثانية؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 105.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5153534330140678583-0",
+          "question": "ما هو اتحاد الأتراك الشباب؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 48.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7366831395180409353-0",
+          "question": "أين انتشرت اللغات الكنعانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 46.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3642736235251457623-17",
+          "question": "ما نوع نظام الحكم في الفلبين ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 129.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4845788132842761080-0",
+          "question": "ما هو حمض الغاما-أمينوبيوتيريك؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 43.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--617152326092493318-0",
+          "question": "كم عدد فصوص الدماغ ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 67.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5103590743963418701-0",
+          "question": "أين تقع مدينة مروي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 67.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8597447549134786816-0",
+          "question": "في أي قارة تقع بروناي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 53.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2020661015210097136-0",
+          "question": "بكم باع يهوذا الإسخريوطي السيد المسيح؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 47.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5827565517503907353-0",
+          "question": "متى ولدت بيونسيه؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 57.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5024666171849999554-1",
+          "question": "كم يبلغ التعداد السكاني للفلبين؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 60.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-461048169525081314-0",
+          "question": "من هو نيكولاس مادورو؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 41.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--460578313530701444-0",
+          "question": "متى ولد أرنولد شوارزنيجر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 109.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1196088118562928330-0",
+          "question": "ما هي الدوغمائية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 46.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8758125575301076471-0",
+          "question": "ما هي الشرنقة؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 39.9,
+          "effective_mode": "error:400",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1716193035420189644-7",
+          "question": "متى تم اختراع معجون الاسنان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 48.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-506602780281686467-0",
+          "question": "أين يقع خليج غينيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 50.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2219687548401781635-0",
+          "question": "كم عدد جزر نيوزيلاندا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 54.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6972993849568793751-0",
+          "question": "من هم الجرَمنتيون؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 33.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8993153733974851406-2",
+          "question": "كم يبلغ طول بيغ فوت أو ذو القدم الكبيرة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 66.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2188269166136966848-0",
+          "question": "في أي عام تولى ترامب رئاسة الولايات المتحدة ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 105.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1502195367826417800-0",
+          "question": "ما هو العثث؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 40.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5808718163015956392-0",
+          "question": "كم عدد الدول الموقعة على اتفاقية العهد الدولي الخاص بالحقوق الاقتصادية والاجتماعية والثقافية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 244.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5313355087833857241-6",
+          "question": "كم عدد سنوات التعليم الثانوي في ليبيا ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 60.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2170800240142057633-1",
+          "question": "متى ولد مصطفى فخار بن حميدو بن علال ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 71.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5102658251157055934-0",
+          "question": "متى ولد دونالد جون ترامب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 56.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2560421421032872452-0",
+          "question": "متى تأسست دولة قطر ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 58.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5371072631105970417-0",
+          "question": "من هو موريس بوكاي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 32.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-786173357391417367-91",
+          "question": "متى حكم مارتين رودريجز الأرجنتين ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 54.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2443118400978078664-41",
+          "question": "ما هي العملة الرسمية في الفلبين ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 59.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1734350596040858959-60",
+          "question": "من هو أول قائد للجيش الرابع بانزر؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 72.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4866832731675522904-0",
+          "question": "ماهى مساحة إربد الأردنية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 42.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6743662249466666280-0",
+          "question": "أين تقع هضبة التيبت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 52.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8971437454272631832-0",
+          "question": "متى عقد مؤتمر دومبارتون أوكس؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 58.1,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1854043210625337961-0",
+          "question": "أين يقع ساحل أمالفي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 54.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8072494521374366103-0",
+          "question": "في أي عام تولى عبد الفتاح السيسي الحكم في مصر؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 128.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--136399552007973646-1",
+          "question": "في أي عام  تأسس نادي مانشستر يونايتد لكرة القدم؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 107.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2788960585069016843-11",
+          "question": "متى انضمت التشيك إلى الاتحاد الأوروبي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 38.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--9197367084417544094-0",
+          "question": "من هو القائد المغولي الذي اجتاح بغداد ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 58.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3994295548756426643-0",
+          "question": "متى أطلقت قناة كرتون نتورك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 49.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1340776991489777570-0",
+          "question": "ما هو المذهب الحنفي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 49.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5051048049450593885-0",
+          "question": "متى ولدت الممثلة هيما ماليني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 129.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2185532442494481974-11",
+          "question": "كم عدد الأسنان في الإنسان ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 44.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2145729308175106154-0",
+          "question": "من هو مؤلف كتاب \"12 قاعدة للحياة\"؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 59.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5631011910356569527-0",
+          "question": "من هو مخترع الديناميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 44.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3413463087579765795-0",
+          "question": "ما هو عدد أيات سورة النحل؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 73.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7664936190679684042-0",
+          "question": "متى تم افتتاح الجامعة الأردنية في عمّان ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 52.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8838643999917617832-1",
+          "question": "متى ترشحت  الجزائر للدور الثاني في كأس العالم لكرة القدم أول مرة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 121.6,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--9033144296424223047-0",
+          "question": "متى ولد شارل ديغول؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 52.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1388203046684439385-0",
+          "question": "متى تأسست القواة الخاصة التابعة للجيش البريطاني ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 59.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8514099779153734040-0",
+          "question": "ما مساحة  مدينة إربد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 70.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3207337766581791018-0",
+          "question": "ماهى بروتوكولات إنترنت الأشياء ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 42.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4177254238994662620-0",
+          "question": "من هو أورخان غازي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 42.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--428211319515937814-0",
+          "question": "من هو الراغب الأصفهاني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 50.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8601890197508211586-0",
+          "question": "ما هو ضفدع الطين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 45.2,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6743023773598839318-0",
+          "question": "من أين تبث قناة المستقّلة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 46.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1837776439132774542-0",
+          "question": "في أي عام تأسست جامعة ينا الألمانية ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 100.4,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5396835423452575384-0",
+          "question": "ما هي مجموعة بلدربيرغ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 49.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3237090331828106848-0",
+          "question": "في أي عام ولد رائد الفضاء  يوري غاغارين؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 96.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--675076828981087139-0",
+          "question": "متى تأسست الشبكة الوطنية لإنهاء العنف الأسري؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 50.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8736334119376036432-0",
+          "question": "كيف توفيت المغنية الأمريكية آليا دانا هوتون؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 103.5,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6454237591886024445-0",
+          "question": "في أي عام حصل الانتداب الفرنسي على سوريا ولبنان؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 138.7,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4800256141892550832-0",
+          "question": "متى انفصلت الولايات الكونفدرالية الأمريكية عن الولايات المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 59.8,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-142107177219521672-0",
+          "question": "من حرق نفسه و كان شرارة الثورة التونسية في 2010؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 87.0,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1933472476964001741-0",
+          "question": "متى تاسس جهاز المخابرات الاسرائيلي \"الموساد\"؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 51.3,
+          "effective_mode": "keyword",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1833210540973159470-0",
+          "question": "ما هي ثنائية الجنس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 42.9,
+          "effective_mode": "keyword",
+          "reranked": false
+        }
+      ]
+    },
+    "hybrid": {
+      "n": 150,
+      "hit_rate_at_1": 0.82,
+      "hit_rate_at_k": 0.9067,
+      "mrr_at_k": 0.8583,
+      "ndcg_at_k": 0.8707,
+      "avg_latency_ms": 689.0,
+      "p50_latency_ms": 668.3,
+      "p95_latency_ms": 823.6,
+      "reranked_count": 0,
+      "items": [
+        {
+          "id": "arabic--8401239300435411855-0",
+          "question": "ما هي اكبر جائزة في مسابقة الخيول؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 1434.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8691947792507545532-0",
+          "question": "من هو أبو الفتح الشهرستاني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 704.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2185683715404977810-0",
+          "question": "متى ولد المغني جوزيف عطية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 786.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6724220104803686253-0",
+          "question": "ما هو أكبر نوع من النحل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 562.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4040863556571313770-0",
+          "question": "من هما أول ابنين للنبي آدم وزوجته حواء؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 856.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-996550599668666281-0",
+          "question": "متى صدر فيلم العدو على الابواب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 700.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1275601493547471099-1",
+          "question": "متى إنطلقت الثورة التونسية في سيدي بوزيد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 661.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-406676526659084619-0",
+          "question": "أين تقع مملكة بوتان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 686.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2330109395438594506-0",
+          "question": "ما هو السلم الموسيقي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 624.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4821864938194491921-0",
+          "question": "متى توفي محمود شوكت باشا؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 796.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1296369495860725860-0",
+          "question": "متى وقعت معركة ملاذكرد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 666.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5611148105124520197-0",
+          "question": "كم يبلغ عمق غلاف الأرض الصخري؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 736.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8685661517946090274-0",
+          "question": "متى تأسس مهرجان كان السينمائي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 631.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7164079945104438605-0",
+          "question": "ماهى مساحة إيران ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 575.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8613570063341466876-5",
+          "question": "متى اعتنق الشاعر أميري بركة الإسلام؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 772.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7364367449064387442-0",
+          "question": "ماذا يتم في عملية التركيب الضوئي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 645.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6183944245589200812-0",
+          "question": "ما هي معاهدة الحظر الشامل للتجارب النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 671.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7017583550475390191-0",
+          "question": "ما هي نظرية التشغيل الذاتي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 636.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5163245349318884512-0",
+          "question": "من هو قس بن ساعدة الإيادي؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 665.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8127294854038308543-0",
+          "question": "من هو أول رئيس وزراء للمملكة المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 665.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3167832911245180968-0",
+          "question": "ما هو علم الأنسجة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 705.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3979504769889691156-0",
+          "question": "ما هى أهمية التربة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 705.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8431221592909566557-0",
+          "question": "متى تم إنتاج الفلم العربي (صح النوم)؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 673.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-132034348648506887-0",
+          "question": "ماهو الجنس لغةً ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 627.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2624720660678701963-0",
+          "question": "أين يعيش جاموس الماء؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 699.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3996961957202335703-0",
+          "question": "ما هي متلازمة الأيض؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 780.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3273118238849793404-0",
+          "question": "ما هو الاضطراب الاكتئابي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 642.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7492534137565464067-0",
+          "question": "ما مهنة محمود أحمدي نِجَاد قبل الرئاسة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 660.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6160733197819888983-0",
+          "question": "ما هي اللحمة المتوسطة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 599.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3574936502432050860-0",
+          "question": "ما هو تعريف المؤسسة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 798.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2274890877619250131-0",
+          "question": "إلى ماذا يشير مصطلح الدراسات الدولية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 634.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7881826929571208127-0",
+          "question": "متى تأسست دار نشر المعرفة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 696.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2765129932641108332-0",
+          "question": "ماهو تعداد سكان إربد ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 671.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2598656512142233730-66",
+          "question": "متى نشأة القمة العربية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 552.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1562244920656190488-0",
+          "question": "متى تأسست المحكمة الجنائية الدولية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 653.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4278991065321606448-0",
+          "question": "ما هي حقوق الإنسان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 642.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2020740641154000665-0",
+          "question": "أين عاش المغني ملحم بركات؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 581.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3358420169913421088-0",
+          "question": "من هو مكتشف المرو أو الكوارتز ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 600.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6875795964444085140-0",
+          "question": "أين تقع مدينة الناصرية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 751.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4297865773894837589-0",
+          "question": "ما هو الميوغلوبين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 707.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1545439937280563733-0",
+          "question": "ماهى الأدوية ؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 786.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3265731755737263942-0",
+          "question": "ما هو المفعول به في النحو العربي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 677.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7975451913717595939-1",
+          "question": "متى تمّ إستعمال المولّدات الكهربائية النووية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 737.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8651348581873232486-0",
+          "question": "ما هي المونتانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 597.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8006274635707334663-0",
+          "question": "ما هو عدد آيات سورة الكهف ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 804.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5546255243501161158-0",
+          "question": "متى وقعت معركة كورسك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 583.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7424874898762083306-0",
+          "question": "متى صدر فيلم لوليتا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 576.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3379813444960106455-0",
+          "question": "ما هي السرطانة المشيمائية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 591.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8701910471029008305-0",
+          "question": "من هم سلاجقة الروم؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 672.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8786054914657968018-0",
+          "question": "ما هو مجمع الكرادلة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 745.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5234576055256338791-0",
+          "question": "في اي قارة تقغ دولة فنزويلا ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 753.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3011937265200514465-0",
+          "question": "كم عدد الولايات في الولايات المتحدة الأمريكية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 718.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5071251645125135974-0",
+          "question": "ما هي الحوزة العلمية؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 668.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5553361182188720793-0",
+          "question": "ما هي الموزة الزرقاء أو العمود الفقري الأوروبي ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 643.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8884849222501725647-1",
+          "question": "في أي عام تأسس جيش جمهورية صرب البوسنة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 781.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4440766466205024379-0",
+          "question": "أين تقع جزيرة إسكيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 696.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4413828555744986276-0",
+          "question": "متى توفي الروائي حنا مينه؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 673.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8630077440851740654-0",
+          "question": "ما هو مشروع مارشال؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 596.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6565837812867020231-1",
+          "question": "متى تأسست وكالة رويترز للانباء ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 592.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2677472451519050021-0",
+          "question": "أين كان الموطن الأصلي للآراميين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 720.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-97342571305491141-0",
+          "question": "ما هو أيزو 3166؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 756.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6102255888827908015-0",
+          "question": "أين تقع قطر ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 638.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6817791155590603033-31",
+          "question": "ماهو عدد مستخدمي خدمة الفيس بوك في الولايات المتحدة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 637.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5650687972502943637-5",
+          "question": "ما هو أقرب نظام نجمي إلى الشّمس؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 691.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3791925074109946099-2",
+          "question": "متى ظهرت أول أشكال الأبجدية السريلية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 674.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6625432266715170080-0",
+          "question": "من هو كاتب رواية أحدب نوتردام؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 628.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1858480381512959397-1",
+          "question": "أين ولد بن ناصر بن شهرة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 609.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7985922157305006758-0",
+          "question": "في أي سنة تأسست مدينة العيون ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 727.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8479541081220830287-0",
+          "question": "ما هو الوَرَم الحَميد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 644.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7058900464557915100-1",
+          "question": "من أول زعيم جبهة النصرة؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 741.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8940459596651157807-0",
+          "question": "من هو الملك فرانكو الأول؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 815.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7024830732636213050-0",
+          "question": "متى وقعت معركة إسوس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 672.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-640696741155627049-0",
+          "question": "ماهو التطفل ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 639.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3548885653561762649-0",
+          "question": "ما مساحة جورجيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 718.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--864882480833388690-0",
+          "question": "أين تقع مدينة سانت بطرسبرغ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 668.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1196617060544779321-8",
+          "question": "كم عدد الرؤساء الأميركيين الذين تخرجوا من جامعة هارفارد؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 677.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-70065460711154598-0",
+          "question": "ماهو المجيء الثاني للمسيح؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 666.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--676840909243772047-9",
+          "question": "أين ولد محمود أحمدي نِجَاد ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 597.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1163881120848594011-1",
+          "question": "أين ولد الصالح أيوب؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 700.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7915954569321970832-0",
+          "question": "من هي شخصية بابا نوال؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 768.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6263746541892290447-0",
+          "question": "ما هي نسبة ملوحة البحر الميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 741.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6152165125300381819-0",
+          "question": "ما هي دلتا النيل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 804.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4403200561245121974-0",
+          "question": "من هو ابن إسحاق؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 686.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8121955877067603023-0",
+          "question": "أين تقع قلعة المرقب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 660.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7512172853835215113-0",
+          "question": "في أي عام إندلعت الحرب الأهلية الليبيرية الثانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 688.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5153534330140678583-0",
+          "question": "ما هو اتحاد الأتراك الشباب؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 705.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--7366831395180409353-0",
+          "question": "أين انتشرت اللغات الكنعانية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 563.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3642736235251457623-17",
+          "question": "ما نوع نظام الحكم في الفلبين ؟",
+          "hit": true,
+          "rr": 0.25,
+          "ndcg": 0.4307,
+          "latency_ms": 585.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-4845788132842761080-0",
+          "question": "ما هو حمض الغاما-أمينوبيوتيريك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 722.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--617152326092493318-0",
+          "question": "كم عدد فصوص الدماغ ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 705.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5103590743963418701-0",
+          "question": "أين تقع مدينة مروي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 687.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8597447549134786816-0",
+          "question": "في أي قارة تقع بروناي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 662.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2020661015210097136-0",
+          "question": "بكم باع يهوذا الإسخريوطي السيد المسيح؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 619.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5827565517503907353-0",
+          "question": "متى ولدت بيونسيه؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 617.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5024666171849999554-1",
+          "question": "كم يبلغ التعداد السكاني للفلبين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 671.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-461048169525081314-0",
+          "question": "من هو نيكولاس مادورو؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 742.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--460578313530701444-0",
+          "question": "متى ولد أرنولد شوارزنيجر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 733.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1196088118562928330-0",
+          "question": "ما هي الدوغمائية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 583.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8758125575301076471-0",
+          "question": "ما هي الشرنقة؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 638.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1716193035420189644-7",
+          "question": "متى تم اختراع معجون الاسنان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 641.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-506602780281686467-0",
+          "question": "أين يقع خليج غينيا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1029.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2219687548401781635-0",
+          "question": "كم عدد جزر نيوزيلاندا؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 694.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6972993849568793751-0",
+          "question": "من هم الجرَمنتيون؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 656.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8993153733974851406-2",
+          "question": "كم يبلغ طول بيغ فوت أو ذو القدم الكبيرة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 636.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2188269166136966848-0",
+          "question": "في أي عام تولى ترامب رئاسة الولايات المتحدة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 632.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1502195367826417800-0",
+          "question": "ما هو العثث؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 678.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5808718163015956392-0",
+          "question": "كم عدد الدول الموقعة على اتفاقية العهد الدولي الخاص بالحقوق الاقتصادية والاجتماعية والثقافية؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 827.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5313355087833857241-6",
+          "question": "كم عدد سنوات التعليم الثانوي في ليبيا ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 686.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2170800240142057633-1",
+          "question": "متى ولد مصطفى فخار بن حميدو بن علال ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 736.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5102658251157055934-0",
+          "question": "متى ولد دونالد جون ترامب؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1411.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2560421421032872452-0",
+          "question": "متى تأسست دولة قطر ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 716.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5371072631105970417-0",
+          "question": "من هو موريس بوكاي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 573.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-786173357391417367-91",
+          "question": "متى حكم مارتين رودريجز الأرجنتين ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 655.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2443118400978078664-41",
+          "question": "ما هي العملة الرسمية في الفلبين ؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 734.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1734350596040858959-60",
+          "question": "من هو أول قائد للجيش الرابع بانزر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 819.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4866832731675522904-0",
+          "question": "ماهى مساحة إربد الأردنية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 668.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6743662249466666280-0",
+          "question": "أين تقع هضبة التيبت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 603.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8971437454272631832-0",
+          "question": "متى عقد مؤتمر دومبارتون أوكس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 587.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1854043210625337961-0",
+          "question": "أين يقع ساحل أمالفي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 586.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8072494521374366103-0",
+          "question": "في أي عام تولى عبد الفتاح السيسي الحكم في مصر؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 647.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--136399552007973646-1",
+          "question": "في أي عام  تأسس نادي مانشستر يونايتد لكرة القدم؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 602.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2788960585069016843-11",
+          "question": "متى انضمت التشيك إلى الاتحاد الأوروبي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 578.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--9197367084417544094-0",
+          "question": "من هو القائد المغولي الذي اجتاح بغداد ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 584.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--3994295548756426643-0",
+          "question": "متى أطلقت قناة كرتون نتورك؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 865.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1340776991489777570-0",
+          "question": "ما هو المذهب الحنفي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 632.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5051048049450593885-0",
+          "question": "متى ولدت الممثلة هيما ماليني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 719.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--2185532442494481974-11",
+          "question": "كم عدد الأسنان في الإنسان ؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 653.7,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-2145729308175106154-0",
+          "question": "من هو مؤلف كتاب \"12 قاعدة للحياة\"؟",
+          "hit": false,
+          "rr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 586.3,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--5631011910356569527-0",
+          "question": "من هو مخترع الديناميت؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 640.6,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3413463087579765795-0",
+          "question": "ما هو عدد أيات سورة النحل؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 827.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-7664936190679684042-0",
+          "question": "متى تم افتتاح الجامعة الأردنية في عمّان ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 604.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8838643999917617832-1",
+          "question": "متى ترشحت  الجزائر للدور الثاني في كأس العالم لكرة القدم أول مرة ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 681.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--9033144296424223047-0",
+          "question": "متى ولد شارل ديغول؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 637.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1388203046684439385-0",
+          "question": "متى تأسست القواة الخاصة التابعة للجيش البريطاني ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 716.5,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8514099779153734040-0",
+          "question": "ما مساحة  مدينة إربد؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 622.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3207337766581791018-0",
+          "question": "ماهى بروتوكولات إنترنت الأشياء ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 607.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4177254238994662620-0",
+          "question": "من هو أورخان غازي؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 629.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--428211319515937814-0",
+          "question": "من هو الراغب الأصفهاني؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 794.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-8601890197508211586-0",
+          "question": "ما هو ضفدع الطين؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 665.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-6743023773598839318-0",
+          "question": "من أين تبث قناة المستقّلة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 639.8,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1837776439132774542-0",
+          "question": "في أي عام تأسست جامعة ينا الألمانية ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 671.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-5396835423452575384-0",
+          "question": "ما هي مجموعة بلدربيرغ؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 643.9,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-3237090331828106848-0",
+          "question": "في أي عام ولد رائد الفضاء  يوري غاغارين؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 730.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--675076828981087139-0",
+          "question": "متى تأسست الشبكة الوطنية لإنهاء العنف الأسري؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 652.4,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--8736334119376036432-0",
+          "question": "كيف توفيت المغنية الأمريكية آليا دانا هوتون؟",
+          "hit": true,
+          "rr": 0.5,
+          "ndcg": 0.6309,
+          "latency_ms": 620.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--6454237591886024445-0",
+          "question": "في أي عام حصل الانتداب الفرنسي على سوريا ولبنان؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 637.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--4800256141892550832-0",
+          "question": "متى انفصلت الولايات الكونفدرالية الأمريكية عن الولايات المتحدة؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 561.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-142107177219521672-0",
+          "question": "من حرق نفسه و كان شرارة الثورة التونسية في 2010؟",
+          "hit": true,
+          "rr": 0.3333,
+          "ndcg": 0.5,
+          "latency_ms": 1070.1,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic-1933472476964001741-0",
+          "question": "متى تاسس جهاز المخابرات الاسرائيلي \"الموساد\"؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 608.2,
+          "effective_mode": "hybrid",
+          "reranked": false
+        },
+        {
+          "id": "arabic--1833210540973159470-0",
+          "question": "ما هي ثنائية الجنس؟",
+          "hit": true,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 663.0,
+          "effective_mode": "hybrid",
+          "reranked": false
+        }
+      ]
+    }
+  }
+}

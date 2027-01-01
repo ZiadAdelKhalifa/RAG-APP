@@ -72,27 +72,42 @@ Environment variables (`docker/env/.env.example.app` + `docker/env/.env.example.
 
 ## Benchmarks & Evaluation
 
-> **Methodology note:** The historical tables below were collected prior to the boundary-regex matching update and unified `eval/evaluate.py` schema (`--rerank`/`--no-rerank`, single-call `/answer` `contexts`, `nDCG@k`, `p50/p95`, `n_valid`, `.per_item.csv`, and `seed=42` dev/test split). Re-run the reproducible commands below with Docker running to regenerate held-out single-variable ablation artifacts in the unified schema.
+All clean ablations below use a deterministic held-out split (`seed=42`, `dev=200`, `test=150`, `project_id=777`) of **TyDi QA Arabic**, strict word/digit-boundary matching (`eval/evaluate.py`), explicit `--rerank` / `--no-rerank` flags, and actual `reranked` status reported by the API. Every result JSON shares one unified schema with matching per-item CSV scores (`eval/ablation_ragas_k3_rerank.per_item.csv`).
 
-### 1. Retrieval Benchmark (Historical — TyDi QA Arabic, 921 Qs, `project_id=777`)
+### 1. Held-Out Retrieval Mode Comparison (`k=5`, `rerank=false`, `N=150`)
 
-| Mode | Hit@1 | Hit@5 | MRR@5 | Avg DB Latency |
-| --- | --- | --- | --- | --- |
-| `keyword` (GIN FTS, `arabic \|\| simple`) | 51.68% | 77.52% | 0.6169 | 22.96 ms |
-| `vector` (`text-embedding-3-small` + HNSW) | 80.46% | 92.07% | 0.8528 | 8.46 ms |
-| `hybrid` (naive RRF `50/50`, `k=60`) | 73.72% | 91.64% | 0.8100 | 26.23 ms |
-| **`hybrid` (tuned RRF `0.80/0.20`, `k=10`)** | **80.67%** | **92.62%** | **0.8584** | **29.54 ms** |
+| Mode | Hit@1 | Hit@5 | MRR@5 | nDCG@5 | Avg ms | p50 ms | p95 ms | Reranked |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `keyword` (GIN FTS, `arabic \|\| simple`) | 55.33% | 78.00% | 0.6403 | 0.6754 | 61.4 | 53.4 | 107.0 | 0/150 |
+| `vector` (`text-embedding-3-small` + HNSW) | 80.67% | 89.33% | 0.8419 | 0.8549 | 699.2 | 644.0 | 878.3 | 0/150 |
+| **`hybrid` (Weighted RRF `0.80/0.20`, `k=10`)** | **82.00%** | **90.67%** | **0.8583** | **0.8707** | **689.0** | **668.3** | **823.6** | **0/150** |
 
-Held-out 461-Q split: `MRR@5` `0.8467` (`vector`) → `0.8519` (`hybrid`).
+Artifact: `eval/ablation_retrieval_k5.json`.
 
-### 2. Reranker A/B (Historical — 50-item sample, `cohere/rerank-5-fast`)
+### 2. Isolated Reranker Ablation (fixed `mode=hybrid`, fixed `k=3`, `N=150`)
 
-| Mode | Hit@1 | Hit@3 | Hit@5 | MRR@5 | Avg Latency |
-| --- | --- | --- | --- | --- | --- |
-| `hybrid` (`rerank=false`) | 82.00% | 96.00% | 96.00% | 0.8833 | 630.7 ms |
-| **`hybrid + rerank`** | **98.00%** | **98.00%** | **98.00%** | **0.9800** | **2,454.9 ms** |
+| Config | Hit@1 | Hit@3 | MRR@3 | nDCG@3 | Avg ms | p50 ms | p95 ms | Reranked |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `hybrid` (`rerank=false`) | 82.00% | 90.00% | 0.8567 | 0.8679 | 685.6 | 651.7 | 801.8 | 0/150 |
+| **`hybrid` (`rerank=true`, `cohere/rerank-5-fast`)** | **92.67%** | **94.00%** | **0.9322** | **0.9342** | **1,166.7** | **1,139.7** | **1,329.1** | **150/150** |
+| **Delta** | **`+10.67 pp`** | **`+4.00 pp`** | **`+0.0755`** | **`+0.0663`** | **`+481.1 ms`** | **`+488.0 ms`** | **`+527.3 ms`** | — |
 
-### 3. Generation Model & Prompt Comparison (Historical — separate from retrieval)
+Artifacts: `eval/ablation_hybrid_k3_norerank.json`, `eval/ablation_hybrid_k3_rerank.json`.
+
+### 3. Single-Call `/answer` + Ragas (held-out `test[:50]`, `hybrid`, `k=3`, `rerank=true`)
+
+Evaluated using the exact post-sanitization `contexts` returned by `/answer` (no separate `/search` call), judge model `openai/gpt-4o-mini`, with `--judge-retries 2`:
+
+| Metric | Mean | Valid (`n_valid / n_total`) |
+| --- | --- | --- |
+| `faithfulness` | **`0.9300`** | `50 / 50` |
+| `answer_relevancy` | **`0.7432`** | `50 / 50` |
+| `context_precision` | **`0.9567`** | `50 / 50` |
+| `context_recall` | **`0.9600`** | `50 / 50` |
+
+Retrieval on the same 50-item slice: Hit@1 `96.00%`, Hit@3 `96.00%`, MRR@3 `0.9600`, nDCG@3 `0.9600`, `p50=1,192.8 ms`, `p95=1,775.7 ms`, `50/50` reranked. Artifacts: `eval/ablation_ragas_k3_rerank.json`, `eval/ablation_ragas_k3_rerank.per_item.csv`. Note: OpenRouter returned `n=1` instead of `n=3` for `answer_relevancy`.
+
+### 4. Generation Model & Prompt Comparison (Historical — separate from retrieval)
 
 | Stage | Config | Faithfulness | Answer Relevancy | Context Precision | Context Recall | Errors |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -101,9 +116,9 @@ Held-out 461-Q split: `MRR@5` `0.8467` (`vector`) → `0.8519` (`hybrid`).
 | 3. Rerank + Model | `k=3 \| rerank \| gpt-4.1-mini \| ar` | `0.9400` | `0.7456` | `0.9767` | `1.0000` | `0 / 200` |
 | 4. Async + Retries | `async \| pool \| retry \| k=3 \| gpt-4.1-mini` | `0.9420` | `0.7353` | `0.9746` | `1.0000` | `6 / 200` |
 
-Saved historical artifacts: `eval/ragas_results.json`, `eval/ragas_results_after_prompt_fix.json`, `eval/ragas_results_final_rerank.json`, `eval/ragas_results_async.json`. Note: OpenRouter returned `n=1` instead of `n=3` for `answer_relevancy`.
+Historical artifacts preserved: `eval/ragas_results.json`, `eval/ragas_results_after_prompt_fix.json`, `eval/ragas_results_final_rerank.json`, `eval/ragas_results_async.json`.
 
-### 4. Live Concurrency A/B & Langfuse Trace Breakdown
+### 5. Live Concurrency A/B & Langfuse Trace Breakdown
 
 | Version (5 concurrent `/answer/777` calls) | Wall Time | Per Request | Errors |
 | --- | --- | --- | --- |
@@ -111,30 +126,31 @@ Saved historical artifacts: `eval/ragas_results.json`, `eval/ragas_results_after
 | **After (`AsyncOpenAI` + pooled `httpx.AsyncClient`)** | **`3.85 s`** | **`3.12 s – 3.84 s`** | **`0 / 5`** |
 
 Langfuse Cloud (`langfuse==4.18.0`) single-trace retrieval breakdown: `rag-search` `1.86 s` (`embedding` `969 ms` + `reranking` `819 ms` + **`PostgreSQL Hybrid SQL` `29.5 ms`**).
+Prompt-injection false-positive check across all **921** TyDi QA Arabic questions: **`0 / 921`**.
 
 ---
 
 ## Reproducible Clean Ablation (`seed=42`)
 
 ```bash
-# 1. Held-out retrieval ablation: vector vs hybrid (no rerank)
+# 1. Held-out retrieval ablation: vector vs keyword vs hybrid (no rerank)
 python eval/evaluate.py --base-url http://localhost --project-id 777 \
-  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 200 \
-  --modes vector keyword hybrid --no-rerank --k 5 --output eval/ablation_retrieval_k5.json
+  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 150 \
+  --modes vector keyword hybrid --no-rerank --k 5 --min-interval 1.05 --output eval/ablation_retrieval_k5.json
 
 # 2. Isolated reranker ablation at fixed k=3 (same split, same mode)
 python eval/evaluate.py --base-url http://localhost --project-id 777 \
-  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 200 \
-  --modes hybrid --no-rerank --k 3 --output eval/ablation_hybrid_k3_norerank.json
+  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 150 \
+  --modes hybrid --no-rerank --k 3 --min-interval 1.05 --output eval/ablation_hybrid_k3_norerank.json
 
 python eval/evaluate.py --base-url http://localhost --project-id 777 \
-  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 200 \
-  --modes hybrid --rerank --k 3 --output eval/ablation_hybrid_k3_rerank.json
+  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 150 \
+  --modes hybrid --rerank --k 3 --min-interval 1.05 --output eval/ablation_hybrid_k3_rerank.json
 
 # 3. Single-call /answer + Ragas (writes *.per_item.csv with n_valid counts)
 .venv-eval/bin/python eval/evaluate.py --base-url http://localhost --project-id 777 \
-  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --limit 50 \
-  --modes hybrid --rerank --k 3 --with-ragas --output eval/ablation_ragas_k3_rerank.json
+  --dataset eval/tydiqa_ar_golden.json --split test --seed 42 --dev-size 200 --test-size 150 --limit 50 \
+  --modes hybrid --rerank --k 3 --min-interval 1.05 --with-ragas --judge-retries 2 --output eval/ablation_ragas_k3_rerank.json
 ```
 
 ---

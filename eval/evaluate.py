@@ -90,6 +90,7 @@ def evaluate_retrieval(
     k: int,
     rerank: bool = False,
     api_key: str | None = None,
+    min_interval: float = 0.0,
 ):
     url = f"{base_url.rstrip('/')}/api/v1/nlp/index/search/{project_id}"
     summary = {}
@@ -122,6 +123,10 @@ def evaluate_retrieval(
             dt = (time.perf_counter() - t0) * 1000.0
             latencies_ms.append(dt)
             reranked_count += int(was_reranked)
+            if min_interval > 0:
+                rem = min_interval - (dt / 1000.0)
+                if rem > 0:
+                    time.sleep(rem)
 
             rr = 0.0
             ndcg = 0.0
@@ -331,6 +336,7 @@ def main():
     parser.add_argument("--with-ragas", action="store_true")
     parser.add_argument("--ragas-mode", default="hybrid")
     parser.add_argument("--judge-retries", type=int, default=1)
+    parser.add_argument("--min-interval", type=float, default=0.0, help="Min seconds per request to stay under rate limits.")
     args = parser.parse_args()
 
     full_dataset = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
@@ -340,7 +346,7 @@ def main():
 
     summary = evaluate_retrieval(
         args.base_url, args.project_id, dataset, args.modes, args.k,
-        rerank=args.rerank, api_key=args.api_key,
+        rerank=args.rerank, api_key=args.api_key, min_interval=args.min_interval,
     )
     print_markdown_table(summary, args.k)
 
